@@ -215,6 +215,9 @@ CAPS = {
                   (2, "Still priced mid-market.", 10, 12)],
  "demo_sr20n643": [(1, "You found this SR20 at $419,000.", 0, 11), (1, "Is that the right price?", 12, 16),
                    (2, "The report: the same airplane", 0, 4), (2, "has a second live ad,", 5, 9), (2, "$44,000 lower.", 10, 13)],
+ "demo_pa46n6093": [(1, "You found this 2010 Piper Matrix.", 0, 5), (1, "How long has it been for sale?", 6, 12),
+                    (2, "The report: over 6 months,", 0, 4), (2, "two cuts, $70,000 off,", 5, 9),
+                    (2, "and it still asks more", 10, 14), (2, "than its estimated value.", 15, 18)],
  "demo_sr22tn378": [(1, "You found this SR22T.", 0, 6), (1, "Do you know how this seller negotiates?", 7, 13),
                    (2, "The report: this dealer", 0, 3), (2, "usually sells in 55 days.", 4, 8),
                    (2, "This one: over 7 months,", 9, 13), (2, "three cuts.", 14, 15)],
@@ -1846,6 +1849,15 @@ DEMO = {
      panels=[("ads.png", 1, "LISTING HISTORY"), ("cut.png", 10, "THE OTHER AD")],
      calls=[(0, (36, 54, 156, 126), 7, None), (1, (172, 6, 512, 56), 11, None)],
      chip1=("SAME AIRPLANE \u00b7 TWO LIVE ADS", 7), stamp=("$44,000 LOWER", 11)),
+ # 2010 Piper PA-46-350P Matrix N6093E (serial 4692136, dealer, 1,115 h since new). One ad (255092525), first seen Apr 16 2026 at
+ # $720,000; cuts Jul 25 -> $700,000, Oct 17 -> $650,000 (-$70,000, -9.7%). Report captured 2026-11-29: Listing history "More than 6
+ # months", 2 cuts; Estimated Market Value "value adjusted for this aircraft's hours" $604,813 (8 for sale + 8 ended Matrix comps,
+ # Medium 65%). Doubt: TIME ON MARKET. First non-Cirrus demo. campaign/demo/DATA_20261129_N6093E.md
+ "demo_pa46n6093": dict(hook="hook.jpg", back="back.jpg", label="2010 PIPER MATRIX \u00b7 FOR SALE NOW", price="$650,000",
+     ask="HOW LONG HAS IT BEEN FOR SALE?", ask_at=6, tail="N6093E",
+     panels=[("tom.png", 1, "LISTING HISTORY"), ("first.png", 6, None), ("value.png", 15, "ESTIMATED MARKET VALUE")],
+     calls=[(0, (4, 62, 480, 128), 2, None), (1, (4, 130, 560, 178), 7, None), (2, (12, 56, 500, 150), 17, None)],
+     chip1=("2 CUTS SINCE JULY", 5), stamp=("STILL ABOVE ITS ESTIMATE", 13)),
 }
 _DP = {}
 def demo_panel(fn, w):

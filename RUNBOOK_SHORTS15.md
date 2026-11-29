@@ -145,6 +145,11 @@ for sale right now (status active, last_seen_at within 4 days, US N-number, aski
   banner "Live ads disagree on price" (crop sec_02 from x 36 so the push-in keeps the prices; blur both seller names) plus the cut
   row of the lower ad. Do not put the estimated value on screen when the report's engine time is unknown or its total time comes
   from the other ad.
+- NON-CIRRUS demos (from 2026-12-01; first: demo_pa46n6093, 2010 Piper Matrix N6093E, 2026-11-29 run for Thu 2026-12-03): same
+  scene_demo(); TIME ON MARKET answer = Listing history tiles (crop "Time on market" and "Price since first seen" separately, about
+  360 px wide, y 80-135 / 80-152) + "Value adjusted for this aircraft's hours" from sec_04. Put callout boxes at x0 4-12 (panel px)
+  or the box line covers the first letter; three panels with short crops keep the stamp off the caption bar. Before using a
+  report's market-speed figure, compare "Time to Sell" (sec_05) with "Days on market" (sec_35); they can disagree (67 vs 106 days).
 - Log format = REPORT DEMO, subformat = PRICE | TIME ON MARKET | SELLER | ACCIDENT RECORD | USAGE | ENGINE.
 
 ## 2. Script (≈30–36 words, three beats)
