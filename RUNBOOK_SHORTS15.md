@@ -150,6 +150,12 @@ for sale right now (status active, last_seen_at within 4 days, US N-number, aski
   360 px wide, y 80-135 / 80-152) + "Value adjusted for this aircraft's hours" from sec_04. Put callout boxes at x0 4-12 (panel px)
   or the box line covers the first letter; three panels with short crops keep the stamp off the caption bar. Before using a
   report's market-speed figure, compare "Time to Sell" (sec_05) with "Days on market" (sec_35); they can disagree (67 vs 106 days).
+- ENGINE doubt (first: demo_sr22n188, 2008 SR22 G3 N188MA, 2026-11-30 run for Fri 2026-12-04): the Estimated Market Value
+  section continues below the first 900 px of its sec_ PNG — crop the "Value adjustments" engine row ("PAST TBO — OVERHAUL
+  REQUIRED") and the "Engine overhaul required — Est cost ..." box from full.png (1x, same 1600 px column; y found with a
+  downscaled contact sheet), plus the sec_00 Price tiles ("$X above value"). Opening without the price in the VO (price on screen):
+  "You found this SR22. How much engine is left for the money?" Candidate query: active tails sorted by engine_time_smoh desc;
+  check the report's group (an ad "TURBO" may be valued as normally aspirated — then say only "SR22").
 - Log format = REPORT DEMO, subformat = PRICE | TIME ON MARKET | SELLER | ACCIDENT RECORD | USAGE | ENGINE.
 
 ## 2. Script (≈30–36 words, three beats)

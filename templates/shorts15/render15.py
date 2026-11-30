@@ -215,6 +215,9 @@ CAPS = {
                   (2, "Still priced mid-market.", 10, 12)],
  "demo_sr20n643": [(1, "You found this SR20 at $419,000.", 0, 11), (1, "Is that the right price?", 12, 16),
                    (2, "The report: the same airplane", 0, 4), (2, "has a second live ad,", 5, 9), (2, "$44,000 lower.", 10, 13)],
+ "demo_sr22n188": [(1, "You found this SR22.", 0, 5), (1, "How much engine is left for the money?", 6, 13),
+                   (2, "The report: the engine", 0, 3), (2, "is past overhaul time.", 4, 7),
+                   (2, "An overhaul runs", 8, 10), (2, "$65,000 to $110,000.", 11, 16)],
  "demo_pa46n6093": [(1, "You found this 2010 Piper Matrix.", 0, 5), (1, "How long has it been for sale?", 6, 12),
                     (2, "The report: over 6 months,", 0, 4), (2, "two cuts, $70,000 off,", 5, 9),
                     (2, "and it still asks more", 10, 14), (2, "than its estimated value.", 15, 18)],
@@ -1853,6 +1856,15 @@ DEMO = {
  # $720,000; cuts Jul 25 -> $700,000, Oct 17 -> $650,000 (-$70,000, -9.7%). Report captured 2026-11-29: Listing history "More than 6
  # months", 2 cuts; Estimated Market Value "value adjusted for this aircraft's hours" $604,813 (8 for sale + 8 ended Matrix comps,
  # Medium 65%). Doubt: TIME ON MARKET. First non-Cirrus demo. campaign/demo/DATA_20261129_N6093E.md
+ # 2008 Cirrus SR22 G3 N188MA (serial 3096, dealer ad 261265931, first seen Oct 13 2026 at $359,900, no cut; 2,330 h on the
+ # engine since new). Report captured 2026-11-30: value $343,812 adjusted for its hours (ask $16,088 above); value adjustments
+ # "Engine condition (2,330 SMOH) - PAST TBO - OVERHAUL REQUIRED" -$72,250; "Engine overhaul required - Est cost $65,000 -
+ # $110,000"; original specs IO-550-N, TBO 2,000 hr. Doubt: ENGINE. campaign/demo/DATA_20261130_N188MA.md
+ "demo_sr22n188": dict(hook="hook.jpg", back="back.jpg", label="2008 CIRRUS SR22 \u00b7 FOR SALE NOW", price="$359,900",
+     ask="HOW MUCH ENGINE IS LEFT?", ask_at=6, tail="N188MA",
+     panels=[("eng.png", 3, "VALUE ADJUSTMENTS"), ("ovh.png", 9, None), ("val.png", 15, "PRICE")],
+     calls=[(0, (418, 6, 832, 50), 5, None), (1, (264, 44, 522, 80), 11, None), (2, (10, 114, 152, 136), 16, None)],
+     chip1=("2,330 HOURS \u00b7 OVERHAUL DUE AT 2,000", 6), stamp=("$16,088 ABOVE VALUE", 16)),
  "demo_pa46n6093": dict(hook="hook.jpg", back="back.jpg", label="2010 PIPER MATRIX \u00b7 FOR SALE NOW", price="$650,000",
      ask="HOW LONG HAS IT BEEN FOR SALE?", ask_at=6, tail="N6093E",
      panels=[("tom.png", 1, "LISTING HISTORY"), ("first.png", 6, None), ("value.png", 15, "ESTIMATED MARKET VALUE")],
