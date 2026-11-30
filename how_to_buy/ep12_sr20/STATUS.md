@@ -1,0 +1,10 @@
+# Ep12 status — 2026-11-30
+
+- Hero: N427LJ, 2019 Cirrus SR20 G6 (Perspective+, GFC 700, A/C), offered by a large dealer (ad located Novato, CA); registered to an individual since 2022-12-19. Ask $389,000 (first seen $449,000 on 2026-04-14; 2 real cuts, −$60,000, −13.4%; ≈230 days; no cut since 2026-08-07). A second live ad still shows $449,000. Airframe and engine 1,890 h since new; overhaul point 2,000 h → 110 h left.
+- Report (captured live 2026-11-30, standing capture access, exit 0): most likely $404,719 (21 G6 comps, already adjusted −$29,446: engine −$23,887, airframe −$5,559); aggressive $386,000 ("a low opening offer"); conservative $431,000. Flight data 463 flights / 208.7 h in 24 months, 19.3 flights a month, 0.5 h legs, 47% local, "Heavy (Commercial/Training)"; last 3 months 44 flights / 22.8 h (still flying). No accident record; 0 service reports; no lien document in window. 1 AD (2024-24-11, power lever, every 110 h); CAPS repack $15,000 / 10 yr.
+- Key finding: 2018–2020 G6s on their first engine past 1,700 h ask $375,000–$415,000 (typical $395,000); three with freshly overhauled engines asked $458,900–$499,000. The ask already reflects the engine: fair, not a bargain.
+- On-air opening offer: near $386,000 — the report's own low opening offer — subject to today's engine hours, an engine check at the pre-buy and a clean title.
+- Master: 8:12, 1920×1080@30, 1,281 VO words, Lyria 3-segment bed. -14.1 LUFS, true peak -1.9 dBTP. Report/site frames ≈ 70% of running time.
+- YouTube Ik-9HamOcOM: private, publishAt 2026-12-02T16:00:00Z, playlist "How to Buy a…", custom thumbnail, chapters.
+- Masked: dealer name, HQ and stock counts (listing history, seller block, Before You Call), owner name (summary, lookup, registration), second-ad seller name, NTSB/FAA/SDR labels and fine print; "SERVICE REPORTS" relabelled "MODEL-WIDE SERVICE PROBLEMS"; registrations on representative photos. The listing-history "3 cuts" tile and chart were replaced by a panel card with the 2 real cuts.
+- Render: 2 CPUs, 8 segments ≈ 25 min.
