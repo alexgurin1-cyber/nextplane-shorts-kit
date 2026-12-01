@@ -180,6 +180,16 @@ CAPS = {
  "cuts_turboprop": [(1, "So you want to buy a turboprop?", 0, 6),
                     (2, "31 got a price cut in September.", 0, 6), (2, "48 in October.", 7, 9),
                     (2, "The cuts are rising.", 10, 13), (2, "Is yours next?", 14, 16)],
+ # 2026-12-01 first-of-the-month set for November 2026 (campaign/price_cuts/DATA_202611.md), single-engine pistons only
+ "cuts_single_2611": [(1, "So you want to buy", 0, 4), (1, "a single-engine airplane?", 5, 7),
+                      (2, "636 got a price cut in October.", 0, 8), (2, "571 in November.", 9, 13),
+                      (2, "Is yours one of them?", 14, 18)],
+ "cuts_cirrus_2611": [(1, "So you want to buy a Cirrus?", 0, 6),
+                      (2, "93 got a price cut in October.", 0, 6), (2, "83 in November.", 7, 9),
+                      (2, "Is yours one of them?", 10, 14)],
+ "cuts_c172_2611": [(1, "So you want to buy", 0, 4), (1, "a Cessna 172 or 182?", 5, 11),
+                    (2, "115 got a price cut in October.", 0, 8), (2, "103 in November.", 9, 13),
+                    (2, "Is yours one of them?", 14, 18)],
  # NUMBER clips (scene_num): beat 2 always ends "Is yours one of them?"
  "num_dmg_single": [(1, "Shopping for a single-engine airplane?", 0, 4),
                     (2, "One in six for sale", 0, 4), (2, "has a damage history.", 5, 8),
@@ -1527,6 +1537,13 @@ CUTS = {
                    months=[("AUG", 85, None), ("SEP", 76, 6), ("OCT", 89, 9)], share="1 IN 6 FOR SALE GOT A CUT", share_at=10, tag_at=13),
  "cuts_turboprop": dict(title="TURBOPROP", q2="A TURBOPROP?", hook="hook_turboprop.jpg", find="turboprop-0.jpg",
                         months=[("AUG", 27, None), ("SEP", 31, 6), ("OCT", 48, 9)], share="UP 55% ON SEPTEMBER", share_at=10, tag_at=12),
+ # 2026-12-01 edition (November 2026; DATA_202611.md). Share = for sale now with a November cut / for sale now.
+ "cuts_single_2611": dict(title="SINGLE-ENGINE PISTON", q2="A SINGLE?", hook="hook_single.jpg", find="find_single.jpg", chip="NOVEMBER PRICE CUTS",
+                          months=[("SEP", 577, None), ("OCT", 636, 8), ("NOV", 571, 13)], share="1 IN 6 FOR SALE GOT A CUT", share_at=14, tag_at=17),
+ "cuts_cirrus_2611": dict(title="CIRRUS SR20 / SR22 / SR22T", q2="A CIRRUS?", hook="hook_cirrus.jpg", find="find_cirrus.jpg", chip="NOVEMBER PRICE CUTS",
+                          months=[("SEP", 67, None), ("OCT", 93, 6), ("NOV", 83, 9)], share="1 IN 6 FOR SALE GOT A CUT", share_at=10, tag_at=13),
+ "cuts_c172_2611": dict(title="CESSNA 172 / 182", q2="A 172 / 182?", hook="hook_c172.jpg", find="find_c172.jpg", chip="NOVEMBER PRICE CUTS",
+                        months=[("SEP", 117, None), ("OCT", 115, 8), ("NOV", 103, 13)], share="1 IN 6 FOR SALE GOT A CUT", share_at=14, tag_at=17),
 }
 
 def scene_cuts(im, tt):
@@ -1538,7 +1555,7 @@ def scene_cuts(im, tt):
     brand_bug(im)
     if tt < T_B2 + 0.25:
         fade = 1 - ease((tt - T_B2) / 0.25)
-        chip(d, W / 2, 360, "OCTOBER PRICE CUTS", fade, anchor="c")
+        chip(d, W / 2, 360, c.get("chip", "OCTOBER PRICE CUTS"), fade, anchor="c")
         shadow_text(d, (W / 2, 470), "SO YOU WANT TO BUY", BCB(92), OFF, fade)
         punch(im, (W / 2, 640), c["q2"], BCB(210 if len(c["q2"]) <= 9 else 150), tt, 0.0, fade)
         if fade > 0.02:
@@ -1554,7 +1571,7 @@ def scene_cuts(im, tt):
     d.text((110, 452 + yo), c["title"], font=BCB(54), fill=(*OFF, int(255 * a)), anchor="lm")
     d.text((110, 512 + yo), "AIRPLANES THAT GOT A PRICE CUT", font=SMB(28), fill=(*GREY, int(255 * a)), anchor="lm")
     # bars
-    vmax = max(v for _, v, _ in c["months"]); bx0, bx1 = 130, 882; by0, by1 = 600 + yo, 1010 + yo
+    vmax = max(v for _, v, _ in c["months"]); bx0, bx1 = 130, 882; by0, by1 = 660 + yo, 1010 + yo  # 660 (was 600): tallest-bar label cleared the subtitle (2026-12-01)
     n = len(c["months"]); slot = (bx1 - bx0) / n; bw = slot * 0.62
     for k, (lab, val, wi) in enumerate(c["months"]):
         t0 = (T_B2 + 0.15 + 0.12 * k) if wi is None else wt(2, wi) - 0.1

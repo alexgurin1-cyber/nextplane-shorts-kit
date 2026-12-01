@@ -193,6 +193,13 @@ Original 2026-10-30 set (superseded): `cuts_single`, `cuts_twin`,
 - Schedule: TikTok and Instagram at 16:00Z on the next three free consecutive days, single → twin → turboprop
   (`np_buffer.py queue` first). Log the six post ids in `public.social_campaign_posts` with campaign = `price_cuts_monthly`
   (key `cuts_<cat>_<yyyymm>_<tt|ig>`); do **not** insert into `social_shorts15` (run_date is its primary key).
+- **Family counts (2026-12-01):** use `campaign/price_cuts/price_cuts_families.sql` (ALL single-engine pistons + Cirrus, Cessna
+  172/182, Piper singles, Bonanza, Mooney, Diamond; excludes jet/turboprop rows mis-filed as piston_single). Slugs
+  `cuts_<single|cirrus|c172...>_<yymm>` with `chip="<MONTH> PRICE CUTS"` in `CUTS`; captions `cap_<fam>_<yyyymm>.txt`.
+  Edition 1 (Nov 2026): `DATA_202611.md`.
+- **Slot (2026-12-01):** post at the 9:00 AM Pacific slot (`np_buffer.py slot`, 17:00Z in winter), not a fixed 16:00Z, on the
+  next three consecutive days whose slot is free on both channels (`np_buffer.py freeday <day>` for each); skip a Saturday
+  (DIRECTOR ON CAMERA slot).
 - The daily rotation resumes on the 2nd. No backfill (stopped 2026-11-15).
 - Idempotency: before producing, check `select key from social_campaign_posts where campaign='price_cuts_monthly' and key like 'cuts_%_<yyyymm>_%'`
   (yyyymm = the month just ended). If the six rows already exist (e.g. the Oct 2026 edition, produced manually on 2026-10-30 and
