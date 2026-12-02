@@ -77,7 +77,13 @@ S={
            "Check yours. "+CTA],
  # 2026-10-24 liquidity campaign Format A (A11): Piper Dakota family (NextPlane model_family PA28-DAKOTA = Dakota 18, Turbo Dakota 6,
  # Cherokee 235 8), n=32 sold, 57 d typical, 41% cut (Dakota-only 46%, so "four in ten" holds either way), 3.6%/yr value lost (9 model years).
- "liqdakota":["Is a Piper Dakota liquid?",
+ # 2026-12-02 daily run, BUYER EDUCATION / NUMBER — LIQUIDITY (post day Wed 2026-12-09): Mooney M20J (all M20J variants, family rule ^M20J),
+# one row per US N-number (final sale episode), Apr-Nov 2026 sold data, scan artifacts under 3 days dropped: 61 airplanes,
+# typical 45 days to sell, 16 of 61 (26%) had a price cut. Data pack campaign/numbers/DATA_20261202.md
+"liqm20j":["How fast does a Mooney M twenty J sell, and how many sellers cut the price?",
+           "About six weeks. One in four sellers cut the price before it sold.",
+           "Check yours. "+CTA],
+"liqdakota":["Is a Piper Dakota liquid?",
            "About eight weeks to sell. Four in ten sellers cut the price. Know that before you list.",
            "Check yours. "+CTA],
  # 2026-10-25 liquidity campaign Format A (A14): Beechcraft Duke (60/A60/B60 piston, family "Beech Duke"), n=12 sold, 8 model years,
@@ -287,7 +293,7 @@ S["sow_v35b"]=["Do you know the selling strategy of the owner behind this airpla
 # usage: gen_vo.py [slug]  -> only that slug (no need to delete the pilot entries)
 if len(sys.argv) > 1: S = {sys.argv[1]: S[sys.argv[1]]}
 # optional per-slug delivery speed (ElevenLabs voice_settings.speed, 0.7-1.2) when a clip runs over 15.0 s at the default pace
-SPEED={"demo_sr22n188":1.1, "demo_pa46n6093":1.1, "sow_v35b":1.1, "demo_sr20n643":1.1, "demo_sr22tn378":1.1, "demo_sr22n25":1.1, "sdl_f33a":1.1, "num_dol_g36gap":1.1, "num_dol_pa46cut":1.1, "num_dol_c182qgap":1.1, "num_dol_a36cut":1.1}
+SPEED={"liqm20j":1.1, "demo_sr22n188":1.1, "demo_pa46n6093":1.1, "sow_v35b":1.1, "demo_sr20n643":1.1, "demo_sr22tn378":1.1, "demo_sr22n25":1.1, "sdl_f33a":1.1, "num_dol_g36gap":1.1, "num_dol_pa46cut":1.1, "num_dol_c182qgap":1.1, "num_dol_a36cut":1.1}
 def gen(bid,text):
     if os.path.exists(f"{OUT}/{bid}.json"): return
     vs={"stability":0.62,"similarity_boost":0.85,"style":0.25,"use_speaker_boost":True}

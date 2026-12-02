@@ -145,6 +145,10 @@ CAPS = {
  "liqwarrior": [(1, "Is a Piper Warrior liquid?", 0, 4),
                 (2, "About six weeks to sell.", 0, 4), (2, "Most sellers", 5, 6), (2, "never cut the price.", 7, 10),
                 (2, "And it holds its value.", 11, 15), (3, "Check yours.", 0, 1)],
+ "liqm20j": [(1, "How fast does a", 0, 3), (1, "Mooney M20J sell,", 4, 8),
+             (1, "and how many sellers", 9, 12), (1, "cut the price?", 13, 15),
+             (2, "About six weeks.", 0, 2), (2, "One in four sellers", 3, 6), (2, "cut the price", 7, 9),
+             (2, "before it sold.", 10, 12), (3, "Check yours.", 0, 1)],
  "liqdakota": [(1, "Is a Piper Dakota liquid?", 0, 4),
                (2, "About eight weeks to sell.", 0, 4), (2, "Four in ten sellers", 5, 8), (2, "cut the price.", 9, 11),
                (2, "Know that before you list.", 12, 16), (3, "Check yours.", 0, 1)],
@@ -1433,6 +1437,13 @@ LIQ = {
                       ("0.9%", "VALUE LOST PER YEAR", 13, "UNDER 1% A YEAR")],
                 verdict="LIQUID", verdict_at=15),
  # 2026-10-24 (A11): family PA28-DAKOTA = Dakota + Turbo Dakota + Cherokee 235, 32 sold, 9 model years (1971-82); 57 d, 41% cut, 3.6%/yr
+ # 2026-12-02 (BUYER EDUCATION, NUMBER — LIQUIDITY, post day 2026-12-09): Mooney M20J, 61 sold airplanes (one per N-number,
+ # Apr-Nov 2026), typical 45 days, 16 of 61 cut. Question-form hook (chip/q1/q2) and a closing stamp instead of a verdict.
+ "liqm20j": dict(model="MOONEY M20J", q1="MOONEY M20J", q2="HOW FAST?", q2size=190, chip="HOW FAST DOES IT SELL?",
+                 hook="hook.jpg", find="find.jpg", sold=61,
+                 nums=[("45 DAYS", "TYPICAL TIME TO SELL", 1, "ABOUT SIX WEEKS"),
+                       ("26%", "SELLERS WHO CUT THE PRICE", 5, "16 OF 61 SOLD AIRPLANES")],
+                 verdict="CHECK YOURS", vlabel="", verdict_at=11, basis="SOLD APR–NOV 2026 · ONE ROW PER AIRPLANE"),
  "liqdakota": dict(model="PIPER DAKOTA / CHEROKEE 235", q1="IS A PIPER DAKOTA", hook="hook.jpg", find="find.jpg", sold=32,
                 nums=[("57 DAYS", "TYPICAL TIME TO SELL", 0, "ABOUT EIGHT WEEKS"),
                       ("41%", "SELLERS WHO CUT THE PRICE", 5, "FOUR IN TEN"),
@@ -1473,7 +1484,7 @@ LIQ = {
                       ("6%", "SELLERS WHO CUT THE PRICE", 9, "15 OF 16 SELL WITHOUT A CUT")],
                 verdict="LIQUID", verdict_at=16),
 }
-VERDICT_COL = {"LIQUID": CYAN, "AVERAGE": OFF, "PATIENT MONEY": (245, 190, 79), "SLOWEST IN OUR DATA": (245, 190, 79)}
+VERDICT_COL = {"CHECK YOURS": CYAN, "LIQUID": CYAN, "AVERAGE": OFF, "PATIENT MONEY": (245, 190, 79), "SLOWEST IN OUR DATA": (245, 190, 79)}
 
 def drop_in(im, xy, txt, f, col, tt, t0, dur=0.38):
     """Number drops from above with a small overshoot and fades in."""
@@ -1493,9 +1504,9 @@ def scene_liq(im, tt):
     brand_bug(im)
     if tt < T_B2 + 0.25:
         fade = 1 - ease((tt - T_B2) / 0.25)
-        chip(d, W / 2, 360, "LIQUIDITY CHECK", fade, anchor="c")
+        chip(d, W / 2, 360, c.get("chip", "LIQUIDITY CHECK"), fade, anchor="c")
         shadow_text(d, (W / 2, 470), c["q1"], BCB(92), OFF, fade)
-        punch(im, (W / 2, 640), "LIQUID?", BCB(220), tt, 0.0, fade)
+        punch(im, (W / 2, 640), c.get("q2", "LIQUID?"), BCB(c.get("q2size", 220)), tt, 0.0, fade)
         if fade > 0.02:
             card = Image.new("RGBA", (W, H), (0, 0, 0, 0))
             photo_card(card, f"{PH}/{c['hook']}", (70, 800, 1010, 1197), tt, 0, T_B2)
@@ -1507,6 +1518,8 @@ def scene_liq(im, tt):
     yo = lerp(40, 0, eout((tt - T_B2 - 0.1) / 0.35))
     panel(d, (64, 330 + yo, 948, 1300 + yo), a, title="NEXTPLANE SOLD DATA", sub=f"{c['model'].split()[0]} · {c['sold']} SOLD")
     d.text((110, 452 + yo), c["model"], font=BCB(54), fill=(*OFF, int(255 * a)), anchor="lm")
+    if c.get("basis"):
+        d.text((110, 500 + yo), c["basis"], font=SMB(24), fill=(*GREY, int(255 * a)), anchor="lm")
     n = len(c["nums"]); step = 200 if n == 3 else 260   # 3 numbers: tighter rows so the verdict stays inside the panel
     for k, (val, lab, wi, *note) in enumerate(c["nums"]):
         y0 = 560 + yo + k * step; t0 = wt(2, wi) - 0.1
@@ -1521,7 +1534,8 @@ def scene_liq(im, tt):
     va = ease((tt - wt(2, c["verdict_at"]) + 0.1) / 0.25) * a
     if va > 0:
         vy = 560 + yo + n * step + (15 if n == 3 else 90)   # 2 numbers: clear of the last note line; 3 numbers: inside the panel (ends y 1300)
-        d.text((W / 2, vy - 70), "VERDICT", font=SMB(28), fill=(*GREY, int(255 * va)), anchor="mm")
+        if c.get("vlabel", "VERDICT"):
+            d.text((W / 2, vy - 70), c.get("vlabel", "VERDICT"), font=SMB(28), fill=(*GREY, int(255 * va)), anchor="mm")
         stamp(im, W / 2, vy + 30, c["verdict"], va, ang=-4, col=VERDICT_COL[c["verdict"]],
               size=104 if len(c["verdict"]) <= 13 else 78)   # long verdicts must fit the 900-px stamp canvas
 

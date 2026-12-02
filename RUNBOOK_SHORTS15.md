@@ -108,6 +108,13 @@ least one cut (optionally yearly value change), from the same sold-listing SQL a
 (`campaign/liquidity/` queries and the `liq*` render template) — never run `campaign/liquidity/drain.py`, never rank models, no
 twins/turboprops/jets. Needs >= 20 sold airplanes; show the count ("of 66 sold"). No model reused within eight weeks (check
 `social_shorts15` notes and the October liquidity_check rows). Log format = BUYER EDUCATION, subformat = NUMBER — LIQUIDITY.
+- First edition `liqm20j` (2026-12-02 run, post day Wed 2026-12-09; Mooney M20J, 61 sold, 45 days, 16 of 61 cut; data pack
+  `campaign/numbers/DATA_20261202.md`). Count AIRPLANES, not listings: the sold rows carry duplicate ads per tail (M20J: 91
+  listings = 63 tails) — dedupe per US N-number (final sale episode = ads sold within 14 days of the tail's last sold_date) and drop
+  0–2-day scan artifacts; the query is in the data pack. `LIQ` now takes `chip`, `q2`, `q2size` (question-form hook "HOW FAST?"),
+  `vlabel=""` + `verdict="CHECK YOURS"` (closing stamp instead of a LIQUID/AVERAGE verdict, which would need a segment comparison)
+  and `basis` (one grey line under the model). Script: b1 the question (~3.8 s), b2 "About six weeks. One in four sellers cut the
+  price before it sold.", b3 "Check yours. " + CTA, SPEED 1.1 → 14.2 s. Openverse 429s: `photos.flickr_page()` worked.
 
 ## 1d. REPORT DEMO (Mon/Thu/Fri — Alex, 2026-11-16; first edition demo_sr22n656, 2026-11-17)
 Positioning: "Know what to offer before you call the seller", $29 per airplane. Show the live report on ONE single-engine piston
