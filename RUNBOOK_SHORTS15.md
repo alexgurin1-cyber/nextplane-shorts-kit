@@ -163,6 +163,12 @@ for sale right now (status active, last_seen_at within 4 days, US N-number, aski
   downscaled contact sheet), plus the sec_00 Price tiles ("$X above value"). Opening without the price in the VO (price on screen):
   "You found this SR22. How much engine is left for the money?" Candidate query: active tails sorted by engine_time_smoh desc;
   check the report's group (an ad "TURBO" may be valued as normally aspirated — then say only "SR22").
+- VALUATION V2 LAYOUT (first: demo_a36n256, 1998 A36 N256DB, 2026-12-03 run for Thu 2026-12-10): section 01 "Price" now holds four
+  tiles in sec_00 (Asking "$X above value", Value, NTSB DAMAGE, Last sold) — crop single tiles about 390 x 110 px (e.g. ask
+  19,64,410,176). ACCIDENT RECORD: the damage tile's label reads "NTSB DAMAGE"; remove "NTSB " by pasting the "DAMAGE" glyphs left
+  over a background fill, keep "Federal accident database / Matched by serial number". Two tiles + chip + stamp fit; a third
+  full tile pushes the chip under the caption bar. Candidate SQL for accident demos: join ntsb_accidents on regis_no with a
+  normalized serial match, ad damage_history not true and no accident wording; spares in the data pack.
 - Log format = REPORT DEMO, subformat = PRICE | TIME ON MARKET | SELLER | ACCIDENT RECORD | USAGE | ENGINE.
 
 ## 2. Script (≈30–36 words, three beats)

@@ -235,6 +235,9 @@ CAPS = {
  "demo_pa46n6093": [(1, "You found this 2010 Piper Matrix.", 0, 5), (1, "How long has it been for sale?", 6, 12),
                     (2, "The report: over 6 months,", 0, 4), (2, "two cuts, $70,000 off,", 5, 9),
                     (2, "and it still asks more", 10, 14), (2, "than its estimated value.", 15, 18)],
+ "demo_a36n256": [(1, "You found this Bonanza.", 0, 3), (1, "Has it ever been in an accident?", 4, 10),
+                  (2, "The report: yes,", 0, 2), (2, "a federal accident record,", 3, 6), (2, "2012.", 7, 8),
+                  (2, "Priced about $43,000", 9, 12), (2, "over value.", 13, 14)],
  "demo_sr22tn378": [(1, "You found this SR22T.", 0, 6), (1, "Do you know how this seller negotiates?", 7, 13),
                    (2, "The report: this dealer", 0, 3), (2, "usually sells in 55 days.", 4, 8),
                    (2, "This one: over 7 months,", 9, 13), (2, "three cuts.", 14, 15)],
@@ -1901,6 +1904,17 @@ DEMO = {
      panels=[("tom.png", 1, "LISTING HISTORY"), ("first.png", 6, None), ("value.png", 15, "ESTIMATED MARKET VALUE")],
      calls=[(0, (4, 62, 480, 128), 2, None), (1, (4, 130, 560, 178), 7, None), (2, (12, 56, 500, 150), 17, None)],
      chip1=("2 CUTS SINCE JULY", 5), stamp=("STILL ABOVE ITS ESTIMATE", 13)),
+ # 1998 Beechcraft A36 Bonanza N256DB (serial E-3081, FAA 1998/E-3081, dealer). Ad 252957579 first seen Apr 18 2026 (history
+ # $499,900 -> $479,900 Jun 2, -> $459,900 Aug 25; a 2-day $250,000 scan jitter in July is ignored); second ad tap_2452677 same
+ # serial, $459,900. Neither ad mentions an accident ("truly exceptional"). Federal accident record ERA13CA100, 2012-12-31,
+ # serial E-3081. Report captured 2026-12-03: Price tiles ask $459,900 "$42,800 above value", value $417,100, damage tile
+ # "Report (Dec 31, 2012) - Federal accident database - Matched by serial number" (source word removed from the label).
+ # Doubt: ACCIDENT RECORD. campaign/demo/DATA_20261203_N256DB.md
+ "demo_a36n256": dict(hook="hook.jpg", back="back.jpg", label="1998 BONANZA A36 \u00b7 FOR SALE NOW", price="$459,900",
+     ask="HAS IT EVER BEEN IN AN ACCIDENT?", ask_at=4, tail="N256DB",
+     panels=[("hdr.png", 3, "AT THE TOP OF THE REPORT"), ("ask.png", 9, "PRICE")],
+     calls=[(0, (24, 76, 496, 152), 5, None), (1, (24, 215, 304, 258), 11, None)],
+     chip1=("ACCIDENT RECORD \u00b7 DEC 31, 2012", 7), stamp=("$42,800 ABOVE VALUE", 13)),
 }
 _DP = {}
 def demo_panel(fn, w):
