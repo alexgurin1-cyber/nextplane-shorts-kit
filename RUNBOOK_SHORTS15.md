@@ -169,6 +169,11 @@ for sale right now (status active, last_seen_at within 4 days, US N-number, aski
   over a background fill, keep "Federal accident database / Matched by serial number". Two tiles + chip + stamp fit; a third
   full tile pushes the chip under the caption bar. Candidate SQL for accident demos: join ntsb_accidents on regis_no with a
   normalized serial match, ad damage_history not true and no accident wording; spares in the data pack.
+- NOT-PRICED reports (first: demo_sr22n509, 2004 SR22 N509CE, 2026-12-04 run for Fri 2026-12-11): when the Price tile reads
+  "Not priced" (too few comparables), do not claim a value; answer a PRICE doubt with the history instead ("Was it always that
+  price?" -> sec_04 "Price since first seen" tile + the cut rows, seller name in the "Listed by" row blurred). Reject tails whose
+  price history has one-day reverted jitter rows (N555TT, N322CW) or FX drift (dozens of sub-1% moves). `gen_vo.py` caches beats in
+  $WORK/vo: delete `vo/<slug>_b*` before regenerating a changed script.
 - Log format = REPORT DEMO, subformat = PRICE | TIME ON MARKET | SELLER | ACCIDENT RECORD | USAGE | ENGINE.
 
 ## 2. Script (≈30–36 words, three beats)

@@ -235,6 +235,9 @@ CAPS = {
  "demo_pa46n6093": [(1, "You found this 2010 Piper Matrix.", 0, 5), (1, "How long has it been for sale?", 6, 12),
                     (2, "The report: over 6 months,", 0, 4), (2, "two cuts, $70,000 off,", 5, 9),
                     (2, "and it still asks more", 10, 14), (2, "than its estimated value.", 15, 18)],
+ "demo_sr22n509": [(1, "You found this SR22 at $325,000.", 0, 10), (1, "Was it always that price?", 11, 15),
+                   (2, "The report: it was listed", 0, 4), (2, "at $489,000", 5, 9), (2, "in August.", 10, 11),
+                   (2, "Five cuts since.", 12, 14)],
  "demo_a36n256": [(1, "You found this Bonanza.", 0, 3), (1, "Has it ever been in an accident?", 4, 10),
                   (2, "The report: yes,", 0, 2), (2, "a federal accident record,", 3, 6), (2, "2012.", 7, 8),
                   (2, "Priced about $43,000", 9, 12), (2, "over value.", 13, 14)],
@@ -1915,6 +1918,16 @@ DEMO = {
      panels=[("hdr.png", 3, "AT THE TOP OF THE REPORT"), ("ask.png", 9, "PRICE")],
      calls=[(0, (24, 76, 496, 152), 5, None), (1, (24, 215, 304, 258), 11, None)],
      chip1=("ACCIDENT RECORD \u00b7 DEC 31, 2012", 7), stamp=("$42,800 ABOVE VALUE", 13)),
+    # 2004 Cirrus SR22 (G2, turbo-normalized per the ad) N509CE (serial 979, private seller, ad tap_2459424). First seen Aug 21 2026
+    # at $489,000; cuts Sep 1 -> $449,000, Sep 9 -> $399,000, Sep 29 -> $375,000, Oct 13 -> $349,000, Nov 25 -> $325,000
+    # (-$164,000, -33.5%). Report captured 2026-12-04: Listing history "Price since first seen" tile + the five cut rows (seller
+    # name masked); the report's value tile reads "Not priced" (too few comparables), so no value on screen. Doubt: PRICE (history).
+    # campaign/demo/DATA_20261204_N509CE.md
+ "demo_sr22n509": dict(hook="hook.jpg", back="back.jpg", label="2004 CIRRUS SR22 \u00b7 FOR SALE NOW", price="$325,000",
+     ask="WAS IT ALWAYS THAT PRICE?", ask_at=11, tail="N509CE",
+     panels=[("first.png", 2, "LISTING HISTORY"), ("cuts.png", 11, None)],
+     calls=[(0, (8, 132, 306, 172), 6, None), (1, (166, 6, 500, 312), 12, None)],
+     chip1=("5 CUTS IN 105 DAYS", 12), stamp=("$164,000 OFF", 13)),
 }
 _DP = {}
 def demo_panel(fn, w):
