@@ -22,6 +22,9 @@ Read memory `feedback-plain-language-videos`, `feedback-no-source-sites`, `feedb
   `np_buffer.py slot <day>`. The topic lane is the lane of the POST DAY's weekday, not of today. If the POST DAY is more than
   seven days ahead, or a channel already holds 10 scheduled posts (Buffer free plan), produce nothing and send the ACTION NEEDED
   email (§6). Never move, edit or delete posts this run did not create.
+  The seven-day limit is checked on the day actually used, after a skipped Saturday: on 2026-12-05 the first free day was
+  Sat 12-12 (skipped, not today/tomorrow), so the POST DAY became Sun 12-13, eight days out, and the run stopped with the
+  ACTION NEEDED email. The next day's run picks that Sunday up inside the limit. Check with `np_buffer.py freeday <day after the Saturday>`.
 - **Topic lanes by weekday of the POST DAY (Alex approved 2026-11-15; changed 2026-11-16 to put product demonstrations first):**
 
   | POST DAY | Lane | Formats |
