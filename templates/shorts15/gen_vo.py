@@ -234,6 +234,10 @@ S={
                   "The report: the same airplane has a second live ad, forty-four thousand dollars lower.", CTA],
  # 2026-11-25 daily run: ONE DOLLAR FIGURE (post day Sun 2026-11-29), 1978 Cessna 182Q: eight for sale, $139,900 to $379,000,
  # gap $239,100. campaign/numbers/DATA_20261125.md
+ # 2026-12-06 daily run: ONE DOLLAR FIGURE (post day Sun 2026-12-13), 1974 Cessna 172M: six for sale, $110,000 to $210,000,
+ # gap $100,000. campaign/numbers/DATA_20261206.md
+ "num_dol_c172mgap":["Buying a nineteen seventy-four Cessna one seventy-two M? What should it cost?",
+                     "Six for sale, one hundred thousand dollars apart. See what's behind yours.", CTA],
  "num_dol_c182qgap":["Buying a nineteen seventy-eight Cessna one eighty-two Q? What should it cost?",
                      "Eight are for sale, priced almost two hundred forty thousand dollars apart. See what's behind yours.", CTA],
  "num_dol_g36gap":["Buying a two thousand eight Bonanza G thirty-six? What should it cost?",
@@ -302,7 +306,7 @@ S["sow_v35b"]=["Do you know the selling strategy of the owner behind this airpla
 # usage: gen_vo.py [slug]  -> only that slug (no need to delete the pilot entries)
 if len(sys.argv) > 1: S = {sys.argv[1]: S[sys.argv[1]]}
 # optional per-slug delivery speed (ElevenLabs voice_settings.speed, 0.7-1.2) when a clip runs over 15.0 s at the default pace
-SPEED={"demo_sr22n509":1.1, "demo_a36n256":1.1, "liqm20j":1.1, "demo_sr22n188":1.1, "demo_pa46n6093":1.1, "sow_v35b":1.1, "demo_sr20n643":1.1, "demo_sr22tn378":1.1, "demo_sr22n25":1.1, "sdl_f33a":1.1, "num_dol_g36gap":1.1, "num_dol_pa46cut":1.1, "num_dol_c182qgap":1.1, "num_dol_a36cut":1.1}
+SPEED={"num_dol_c172mgap":1.1, "demo_sr22n509":1.1, "demo_a36n256":1.1, "liqm20j":1.1, "demo_sr22n188":1.1, "demo_pa46n6093":1.1, "sow_v35b":1.1, "demo_sr20n643":1.1, "demo_sr22tn378":1.1, "demo_sr22n25":1.1, "sdl_f33a":1.1, "num_dol_g36gap":1.1, "num_dol_pa46cut":1.1, "num_dol_c182qgap":1.1, "num_dol_a36cut":1.1}
 def gen(bid,text):
     if os.path.exists(f"{OUT}/{bid}.json"): return
     vs={"stability":0.62,"similarity_boost":0.85,"style":0.25,"use_speaker_boost":True}

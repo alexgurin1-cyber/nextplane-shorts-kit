@@ -244,6 +244,9 @@ CAPS = {
  "demo_sr22tn378": [(1, "You found this SR22T.", 0, 6), (1, "Do you know how this seller negotiates?", 7, 13),
                    (2, "The report: this dealer", 0, 3), (2, "usually sells in 55 days.", 4, 8),
                    (2, "This one: over 7 months,", 9, 13), (2, "three cuts.", 14, 15)],
+ "num_dol_c172mgap": [(1, "Buying a 1974 Cessna 172M?", 0, 7), (1, "What should it cost?", 8, 11),
+                      (2, "Six for sale,", 0, 2), (2, "$100,000 apart.", 3, 7),
+                      (2, "See what's behind yours.", 8, 11)],
  "num_dol_c182qgap": [(1, "Buying a 1978 Cessna 182Q?", 0, 7), (1, "What should it cost?", 8, 11),
                       (2, "Eight are for sale,", 0, 3), (2, "priced almost $240,000 apart.", 4, 11),
                       (2, "See what's behind yours.", 12, 15)],
@@ -1678,6 +1681,16 @@ NUM = {
  # 2026-11-25 ONE DOLLAR FIGURE (post day Sun 2026-11-29), Cessna 182Q Skylane model year 1978 (US, N-number, piston_single,
  # seen in the last 4 days, one row per tail; FAA year and serial match on all eight; 182RG excluded; DATA:
  # campaign/numbers/DATA_20261125.md): eight for sale, asks $139,900 ... $379,000 -> top minus bottom $239,100.
+ # 2026-12-06 ONE DOLLAR FIGURE (post day Sun 2026-12-13), Cessna 172M Skyhawk model year 1974 (US, N-number, piston_single,
+ # seen in the last 4 days, one row per tail; FAA year and serial match on all six; N9903V dropped: ad says under contract;
+ # DATA: campaign/numbers/DATA_20261206.md): six for sale, asks $110,000 ... $210,000 -> top minus bottom $100,000.
+ "num_dol_c172mgap": dict(kind="WHAT SHOULD IT COST?", q1="BUYING A 1974", q2="CESSNA 172M?", hook="hook.jpg", find="find.jpg",
+                          photo_note="PHOTO: REPRESENTATIVE SKYHAWK", dollar=True,
+                          subject="1974 CESSNA 172Ms FOR SALE", sub="ASKING PRICES · US · DEC 6, 2026",
+                          n=6, label="SAME MODEL · SAME YEAR", n_at=0,
+                          range=[110000, 119500, 124900, 129900, 159900, 210000], axis=(100000, 225000, 25000),
+                          money=100000, money_at=3, m1="APART", m2="LOWEST vs HIGHEST ASK",
+                          stamp="SEE WHAT'S BEHIND YOURS", ask_at=8),
  "num_dol_c182qgap": dict(kind="WHAT SHOULD IT COST?", q1="BUYING A 1978", q2="CESSNA 182Q?", hook="hook.jpg", find="find.jpg",
                           photo_note="PHOTO: REPRESENTATIVE SKYLANE", dollar=True,
                           subject="1978 CESSNA 182Qs FOR SALE", sub="ASKING PRICES · US · NOV 25, 2026",
