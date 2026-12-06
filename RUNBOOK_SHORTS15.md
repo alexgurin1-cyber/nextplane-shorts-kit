@@ -50,6 +50,9 @@ Read memory `feedback-plain-language-videos`, `feedback-no-source-sites`, `feedb
   `dollar=True`) and same model + same year, lowest vs highest ask (`num_dol_g36gap`, `range=[asks]` + `axis=` in `NUM`: price
   axis with one dot per airplane, bracket, the gap); check FAA year/serial and every ad of each tail before using a range
   (second edition `num_dol_c182qgap`, 1978 182Q, 8 dots: end labels now sit above the tallest dot stack; filter one variant, e.g. `^182Q`, not `^182`, which mixes in the 182RG).
+  Third edition `num_dol_c172mgap` (2026-12-06, 1974 172M, six, $100,000 apart): also drop ads whose text says "under contract",
+  "SOLD" or "AUCTION", and any end point whose N-number is registered to a different airplane (FAA year/serial mismatch). With a
+  ~4.8 s model-year opening, keep b2 to about 12 words ("Six for sale, one hundred thousand dollars apart. See what's behind yours.").
   Typical-cut third edition `num_dol_a36cut` (2026-11-27, A36 Bonanza, 38 of 77, $25,000; word anchors as c182cut). If
   `lib/photos.py fetch` hangs (an Openverse 429 "throttled" makes it back off for minutes), call `photos.flickr_page("<query>")` directly, or take the Flickr page → `live.staticflickr.com/..._b.jpg` URL with a browser User-Agent.
   Keep `grid_note` and `subject` short (about 45 / 38 characters) or they run past the panel edge; drop parts planes and
