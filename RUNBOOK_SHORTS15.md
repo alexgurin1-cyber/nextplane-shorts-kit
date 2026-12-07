@@ -180,6 +180,11 @@ for sale right now (status active, last_seen_at within 4 days, US N-number, aski
   price?" -> sec_04 "Price since first seen" tile + the cut rows, seller name in the "Listed by" row blurred). Reject tails whose
   price history has one-day reverted jitter rows (N555TT, N322CW) or FX drift (dozens of sub-1% moves). `gen_vo.py` caches beats in
   $WORK/vo: delete `vo/<slug>_b*` before regenerating a changed script.
+- TIME ON MARKET with sold-time comparison (demo_sr20n362, 2002 SR20 G1 N362HE, 2026-12-07 run for Mon 2026-12-14): sec_04
+  "Time on market" + "Price since first seen" tiles and the sec_15 "TIME TO SELL · 90 days" tile (each ~370 px wide). Three
+  panels with two labels pushed the stamp onto the caption bar; keep the crops tight (~75-105 px tall) and label only one panel.
+  Use a stamp that stays true on the post day ("LISTED SINCE APRIL"), not a day count captured a week earlier. Reject tails in
+  kit files too (`grep -rhoE "\bN[0-9]{1,5}[A-Z]{0,2}\b"` over the kit: How to Buy cohorts, e.g. N657CB in Ep10).
 - Log format = REPORT DEMO, subformat = PRICE | TIME ON MARKET | SELLER | ACCIDENT RECORD | USAGE | ENGINE.
 
 ## 2. Script (≈30–36 words, three beats)

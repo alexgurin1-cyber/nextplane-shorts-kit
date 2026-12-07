@@ -235,6 +235,9 @@ CAPS = {
  "demo_pa46n6093": [(1, "You found this 2010 Piper Matrix.", 0, 5), (1, "How long has it been for sale?", 6, 12),
                     (2, "The report: over 6 months,", 0, 4), (2, "two cuts, $70,000 off,", 5, 9),
                     (2, "and it still asks more", 10, 14), (2, "than its estimated value.", 15, 18)],
+ "demo_sr20n362": [(1, "You found this SR20 at $189,000.", 0, 10), (1, "How long has it been for sale?", 11, 17),
+                   (2, "The report: more than 6 months,", 0, 5), (2, "3 price cuts.", 6, 8),
+                   (2, "A typical one sells", 9, 12), (2, "in about 90 days.", 13, 16)],
  "demo_sr22n509": [(1, "You found this SR22 at $325,000.", 0, 10), (1, "Was it always that price?", 11, 15),
                    (2, "The report: it was listed", 0, 4), (2, "at $489,000", 5, 9), (2, "in August.", 10, 11),
                    (2, "Five cuts since.", 12, 14)],
@@ -1941,6 +1944,16 @@ DEMO = {
      panels=[("first.png", 2, "LISTING HISTORY"), ("cuts.png", 11, None)],
      calls=[(0, (8, 132, 306, 172), 6, None), (1, (166, 6, 500, 312), 12, None)],
      chip1=("5 CUTS IN 105 DAYS", 12), stamp=("$164,000 OFF", 13)),
+    # 2002 Cirrus SR20 (G1) N362HE (serial 1263, dealer, ad 228765871, only ad for the tail). First seen Apr 14 2026 at $219,000
+    # (already listed when tracking began); cuts Apr 30 -> $209,000, Jun 13 -> $199,000, Nov 15 -> $189,000 (-$30,000, -13.7%).
+    # Report captured 2026-12-07: Listing history "Time on market: More than 6 months", "Price since first seen" tile; Time to Sell
+    # & Pricing Trends (SR20 G1) "90 days median days to sale, from 6 recent sales"; value tile = ask ("At value"), so no value
+    # claim. Doubt: TIME ON MARKET. campaign/demo/DATA_20261207_N362HE.md
+ "demo_sr20n362": dict(hook="hook.jpg", back="back.jpg", label="2002 CIRRUS SR20 \u00b7 FOR SALE NOW", price="$189,000",
+     ask="HOW LONG HAS IT BEEN FOR SALE?", ask_at=11, tail="N362HE",
+     panels=[("tom.png", 1, None), ("first.png", 6, None), ("sell.png", 9, "TIME TO SELL \u00b7 SR20 G1")],
+     calls=[(0, (8, 64, 470, 116), 3, None), (1, (8, 128, 548, 172), 7, None), (2, (8, 72, 282, 148), 13, None)],
+     chip1=("3 CUTS \u00b7 $30,000 OFF", 8), stamp=("LISTED SINCE APRIL", 15)),
 }
 _DP = {}
 def demo_panel(fn, w):
