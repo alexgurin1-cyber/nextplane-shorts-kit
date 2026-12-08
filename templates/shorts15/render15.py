@@ -65,6 +65,10 @@ CAPS = {
           (2, "A private owner,", 0, 2), (2, "no other airplane", 3, 5), (2, "for sale this year.", 6, 9),
           (2, "Two cuts in November,", 10, 13), (2, "$22,000 off.", 14, 16),
           (3, "Before you call,", 0, 2), (3, "find out their strategy", 3, 6)],
+ "sdl_arrow": [(1, "Do you know the selling strategy", 0, 5), (1, "of the dealer behind this airplane?", 6, 11),
+          (2, "This one asks", 0, 2), (2, "12% over market,", 3, 6), (2, "then cuts half.", 7, 9),
+          (2, "This Arrow:", 10, 11), (2, "three cuts since September.", 12, 15),
+          (3, "Before you call the broker,", 0, 4), (3, "find out their strategy", 5, 8)],
  "sdl_f33a": [(1, "Do you know the selling strategy", 0, 5), (1, "of the dealer behind this airplane?", 6, 11),
           (2, "This one asks", 0, 2), (2, "16% over market,", 3, 6), (2, "then cuts half.", 7, 9),
           (2, "This Bonanza:", 10, 11), (2, "five months, two cuts.", 12, 15),
@@ -2263,6 +2267,14 @@ def scene_llc6(im, tt):
 # (scored_listings >= 5 for ask vs market and cut share, sold_total >= 5 for days to sell). Rows: (value, label, beat-2 word,
 # typical-dealer value). Never the dealer's name/city/state, the tail, or the example airplane's asking price.
 DLR = {
+ # dealer 1b741924-1c8f-41ee-a8f9-a7eb98e747e7, snapshot 2026-12-01: first listing Apr 14 2026, 43 listings, 20 sold,
+ # avg ask +11.77% vs market (15 scored), 47.8% with a price cut, median 75.5 days to sell. Typical dealer (same snapshot):
+ # +2.84% (n=53), 25% cut, 60.5 days (n=250). Example: 1976 Piper Arrow II N6999J (ad 259701799, s/n 28R-7635373), first
+ # seen Aug 25 2026, cuts Sep 25, Oct 9, Nov 7 2026, still listed Dec 7. Type STARTS HIGH, THEN CUTS.
+ "sdl_arrow": dict(hook="hook.jpg", back="back.jpg", head="43 LISTED SINCE APRIL \u00b7 20 SOLD", hook_at=8,
+     rows=[("+12%", "THEY ASK ABOVE MARKET, ON AVERAGE", 3, "+3%"), ("1 IN 2", "OF THEIR AIRPLANES GET A PRICE CUT", 8, "1 IN 4"),
+           ("76 DAYS", "THEIR AIRPLANES USUALLY SELL IN", 10, "61 DAYS")],
+     stamp=("THIS ARROW: 3 CUTS SINCE SEPT.", 12), kind="STARTS HIGH, THEN CUTS"),
  # dealer 0254176e-1ff1-497a-9396-a95efd034bd8, snapshot 2026-11-01: first listing Apr 14 2026, 66 listings, 34 sold,
  # avg ask +16.00% vs market (16 scored), 50.0% with a price cut, median 67 days to sell. Typical dealer: +2.83%, 25.45%, 58 d.
  # Example: 1989 Bonanza F33A N57GW (ad 257530747), first seen Jun 20 2026, cuts Oct 27 and Nov 5 2026, still listed Nov 21.

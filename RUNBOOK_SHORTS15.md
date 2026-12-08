@@ -104,6 +104,10 @@ airplane as the example. Alternate (check the last `subformat=` in `social_short
   (n=58, scored_listings >= 5), 58 days (n=229, sold_total >= 5). Listing -> dealer: aircraft_listings.seller_name =
   dealer_aliases.alias. Skip tails already in other clips (e.g. N707FF/N939P were in num_dol_g36gap). Photos: registrations and
   school/operator logos with `blur_reg.py --strong`.
+- Second DEALER clip `sdl_arrow` (2026-12-08 run, post day Tue 2026-12-15; snapshot 2026-12-01, typical dealer now +2.84%, 25%,
+  60.5 days): Piper Arrow II, three cuts since September, 14.5 s at SPEED 1.1, same word anchors as sdl_f33a. Write stamps that
+  stay true on the post day ("3 CUTS SINCE SEPT."), not a month count. `blur_reg.py --strong` goes BEFORE the file names.
+  Flickr search via `photos.flickr_page()` directly (the Openverse/Commons path hung > 2 min).
 - Caption: the same question, the seller's numbers in one or two sentences, one sentence of buyer meaning inside the data, "plug the
   N-number into nextplane.us before you call", credits, <= 5 hashtags.
 
