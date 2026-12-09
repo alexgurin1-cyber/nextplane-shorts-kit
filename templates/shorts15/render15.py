@@ -202,6 +202,9 @@ CAPS = {
  "num_dmg_single": [(1, "Shopping for a single-engine airplane?", 0, 4),
                     (2, "One in six for sale", 0, 4), (2, "has a damage history.", 5, 8),
                     (2, "113 ads don't mention it.", 9, 15), (2, "Is yours one of them?", 16, 20)],
+ "num_dmg_c172": [(1, "Buying a Cessna 172?", 0, 4), (1, "Will the ad mention an accident?", 5, 10),
+                  (2, "Not always.", 0, 1), (2, "17 for sale have", 2, 5), (2, "a federal accident record.", 6, 9),
+                  (2, "9 ads don't mention it.", 10, 14), (2, "Is yours one of them?", 15, 19)],
  "num_dmg_sr22": [(1, "Shopping for a Cirrus SR22?", 0, 6),
                   (2, "About one in twenty for sale", 0, 5), (2, "has a damage history.", 6, 9),
                   (2, "Prop strikes, hail,", 10, 12), (2, "even a parachute pull.", 13, 16), (2, "Is yours one of them?", 17, 21)],
@@ -1639,6 +1642,12 @@ NUM = {
                         second=("113", "AD DOESN'T MENTION", "A FEDERAL ACCIDENT RECORD", 9), ask_at=16),
  # 2026-11-10 DAMAGE HISTORY, Cirrus SR22/SR22T (DATA: campaign/numbers/DATA_20261110.md): tails seen in the last 7 days;
  # ad discloses damage (damage_notes read for all 14) OR serial-matched federal substantial-damage record
+ # 2026-12-09 DAMAGE HISTORY, Cessna 172 family (DATA: campaign/numbers/DATA_20261209.md): tails seen in the last 7 days;
+ # serial-matched federal substantial-damage/destroyed record (17), of which the ad's damage field is false/empty (9)
+ "num_dmg_c172": dict(kind="DAMAGE HISTORY CHECK", q1="BUYING A", q2="CESSNA 172?", hook="hook.jpg", find="find.jpg",
+                      subject="CESSNA 172s FOR SALE", sub="US · DEC 9, 2026",
+                      n=17, of=254, label="HAVE A FEDERAL ACCIDENT RECORD", plain="ABOUT 1 IN 15", n_at=2,
+                      second=("9", "OF THOSE ADS DON'T", "MENTION THE RECORD", 10), ask_at=15),
  "num_dmg_sr22": dict(kind="DAMAGE HISTORY CHECK", q1="SHOPPING FOR A", q2="CIRRUS SR22?", hook="hook.jpg", find="find.jpg",
                       subject="CIRRUS SR22s FOR SALE", sub="US · NOV 10, 2026",
                       n=15, of=309, label="HAVE A DAMAGE HISTORY", plain="ABOUT 1 IN 20", n_at=0,

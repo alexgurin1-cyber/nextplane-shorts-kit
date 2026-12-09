@@ -21,10 +21,14 @@ posted TikTok 2026-11-07 and Instagram 2026-11-08 16:00Z (Alex approved 2026-11-
 Damage counts: use tails seen in the last 7 days (drop stale `active` rows), read `damage_notes` for every disclosure
 (exclude "No Damage History"/NDH false positives), and never use a stock photo whose tail is in the counted set.
 Use a model only when at least 30 are for sale; otherwise use the whole category.
+Question-first damage variant (2026-12-09, `num_dmg_c172`): b1 "Buying a <model>? Will the ad mention an accident?", b2 "Not
+always. <N> for sale have a federal accident record. <M> ads don't mention it. Is yours one of them?" — main count = serial-matched
+SUBS/DEST records (n_at=2), second row = records the ad doesn't mention. Read every active ad of each silent tail for accident,
+damage, repair, 337 and strike words before counting it. With "Shopping for a" and "Will the ad tell you about..." the clip ran 16.0 s.
 Training counts (2026-11-12): same 7-day freshness base; school-registered names must say flight training / school / academy of
 aviation / university / flying club (drop vague "<word> ACADEMY LLC" names, e.g. FIRELIGHT ACADEMY); on 172s only 4 of 13 ad-word
 hits held ("perfect flight school aircraft", "ready for a flight school" are suitability, not history).
-- dmg: all singles → Cirrus SR22 (used 2026-11-10, `num_dmg_sr22`, 15 of 309) → Cessna 172 → Piper PA-28 → Beechcraft Bonanza → Cessna 182 → Mooney M20 → Cirrus SR20 → twins → turboprops
+- dmg: all singles → Cirrus SR22 (used 2026-11-10, `num_dmg_sr22`, 15 of 309) → Cessna 172 (used 2026-12-09, `num_dmg_c172`, 17 records of 254, 9 ads silent) → Piper PA-28 → Beechcraft Bonanza → Cessna 182 → Mooney M20 → Cirrus SR20 → twins → turboprops
 - trn: Cirrus SR20 (used 2026-11-05, `num_trn_sr20`, 37 of 116) → Cessna 172 (used 2026-11-12, `num_trn_c172`, 38 of 202) → Diamond DA40 → Piper PA-28 → Cessna 150/152 → all singles → Piper Seminole / twins
 - own: all singles (used 2026-11-07, `num_own_single`, 603 of 2,687) → Cirrus SR22 → Cessna 172 → Bonanza (used 2026-11-14, `num_own_bonanza`, 35 of 257; SR22/C172 skipped that week by the two-leads-per-family cap, still next) → Cessna 182 → Mooney M20 → Piper PA-28
 Ownership counts (2026-11-14): also drop tails whose listing serial differs from the FAA master serial — the registration date then belongs to another airframe (16 of 273 Bonanzas).

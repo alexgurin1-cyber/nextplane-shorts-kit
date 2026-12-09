@@ -126,6 +126,12 @@ twins/turboprops/jets. Needs >= 20 sold airplanes; show the count ("of 66 sold")
   and `basis` (one grey line under the model). Script: b1 the question (~3.8 s), b2 "About six weeks. One in four sellers cut the
   price before it sold.", b3 "Check yours. " + CTA, SPEED 1.1 → 14.2 s. Openverse 429s: `photos.flickr_page()` worked.
 
+- Non-liquidity Wednesday after a LIQUIDITY one (2026-12-09 run, post day Wed 2026-12-16; Sat 12-12 skipped as the Director
+  slot, 13–15 full): `num_dmg_c172` — DAMAGE HISTORY, question-first ("Will the ad mention an accident? Not always."), 17 of 254
+  Cessna 172s with a serial-matched federal record, 9 ads silent; 14.7 s at SPEED 1.1 (regenerate only b3 when the total is a
+  hair over 15.0 s — its length varies 3.3–3.8 s). Pick the least recently used non-liquidity kind. Flickr image downloads need
+  `photos.BROWSER` headers (plain UA → 403).
+
 ## 1d. REPORT DEMO (Mon/Thu/Fri — Alex, 2026-11-16; first edition demo_sr22n656, 2026-11-17)
 Positioning: "Know what to offer before you call the seller", $29 per airplane. Show the live report on ONE single-engine piston
 for sale right now (status active, last_seen_at within 4 days, US N-number, asking price, not a share ad).
