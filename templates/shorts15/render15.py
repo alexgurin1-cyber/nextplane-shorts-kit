@@ -266,6 +266,9 @@ CAPS = {
  "num_dol_pa46cut": [(1, "Shopping for a Piper Malibu?", 0, 4), (1, "How much do sellers cut?", 5, 9),
                      (2, "Almost 3 in 10 have cut the price.", 0, 7), (2, "The typical cut: $52,000.", 8, 13),
                      (2, "See every cut on yours.", 14, 18)],
+ "num_dol_sr22tcut": [(1, "Shopping for an SR22 Turbo?", 0, 5), (1, "How much do sellers cut?", 6, 10),
+                      (2, "Four in ten have cut the price.", 0, 6), (2, "The typical cut: $30,000.", 7, 12),
+                      (2, "See every cut on yours.", 13, 17)],
  "num_dol_a36cut": [(1, "Shopping for a Bonanza A36?", 0, 5), (1, "How much do sellers cut?", 6, 10),
                     (2, "About half have cut the price.", 0, 5), (2, "The typical cut: $25,000.", 6, 11),
                     (2, "See every cut on yours.", 12, 16)],
@@ -1727,6 +1730,15 @@ NUM = {
                          n=17, of=57, label="HAVE CUT THE PRICE SINCE FIRST LISTED", plain="ALMOST 3 IN 10", n_at=0,
                          money=52000, money_at=11, m1="TYPICAL CUT", m2="(MEDIAN OF THE 17)",
                          grid_note="EACH DOT = 1% OF THE PA-46s FOR SALE · LIT = CUT", stamp="SEE EVERY CUT ON YOURS", ask_at=14),
+ # 2026-12-11 ONE DOLLAR FIGURE (post day Sat 2026-12-12, Director slot empty and tomorrow): Cirrus SR22 Turbo (SR22T and
+ # turbo-normalized SR22, US, N-number, seen in the last 7 days; SOLD ad, $200,000 placeholder ask and managed-ownership ad dropped):
+ # 80 of 200 ask less than their first recorded ask; median cut $30,000. campaign/numbers/DATA_20261211.md
+ "num_dol_sr22tcut": dict(kind="HOW MUCH DO SELLERS CUT?", q1="SHOPPING FOR A", q2="CIRRUS SR22T?", hook="hook.jpg", find="find.jpg",
+                          photo_note="PHOTO: REPRESENTATIVE SR22T",
+                          subject="CIRRUS SR22 TURBOs FOR SALE", sub="ASKING PRICES · US · DEC 11, 2026", dollar=True,
+                          n=80, of=200, label="HAVE CUT THE PRICE SINCE FIRST LISTED", plain="4 IN 10", n_at=0,
+                          money=30000, money_at=10, m1="TYPICAL CUT", m2="(MEDIAN OF THE 80)",
+                          grid_note="EACH DOT = 1% OF THE SR22Ts FOR SALE · LIT = CUT", stamp="SEE EVERY CUT ON YOURS", ask_at=13),
  # 2026-11-27 ONE DOLLAR FIGURE (post day Sat 2026-11-28): Beechcraft A36 Bonanza (incl. A36TC / turbo-normalized), US, N-number,
  # seen in the last 7 days: 38 of 77 ask less than their first recorded ask; median cut $25,000. campaign/numbers/DATA_20261127.md
  "num_dol_a36cut": dict(kind="HOW MUCH DO SELLERS CUT?", q1="SHOPPING FOR A", q2="BONANZA A36?", hook="hook.jpg", find="find.jpg",

@@ -54,6 +54,9 @@ Read memory `feedback-plain-language-videos`, `feedback-no-source-sites`, `feedb
   "SOLD" or "AUCTION", and any end point whose N-number is registered to a different airplane (FAA year/serial mismatch). With a
   ~4.8 s model-year opening, keep b2 to about 12 words ("Six for sale, one hundred thousand dollars apart. See what's behind yours.").
   Typical-cut third edition `num_dol_a36cut` (2026-11-27, A36 Bonanza, 38 of 77, $25,000; word anchors as c182cut). If
+  Fourth typical-cut edition `num_dol_sr22tcut` (2026-12-11 run for Sat 12-12, Director slot empty and tomorrow): Cirrus SR22
+  Turbo, 80 of 200, $30,000; also drop ads with "SOLD" text, placeholder asks far below the model's range and managed-ownership /
+  program ads from the denominator. Word anchors: b1 (0,5)/(6,10), b2 (0,6)/(7,12)/(13,17), money_at=10, ask_at=13. If
   `lib/photos.py fetch` hangs (an Openverse 429 "throttled" makes it back off for minutes), call `photos.flickr_page("<query>")` directly, or take the Flickr page → `live.staticflickr.com/..._b.jpg` URL with a browser User-Agent.
   Keep `grid_note` and `subject` short (about 45 / 38 characters) or they run past the panel edge; drop parts planes and
   odd currency-converted first asks (count the cut from the next recorded price).
