@@ -242,6 +242,9 @@ CAPS = {
  "demo_pa46n6093": [(1, "You found this 2010 Piper Matrix.", 0, 5), (1, "How long has it been for sale?", 6, 12),
                     (2, "The report: over 6 months,", 0, 4), (2, "two cuts, $70,000 off,", 5, 9),
                     (2, "and it still asks more", 10, 14), (2, "than its estimated value.", 15, 18)],
+ "demo_t182n147": [(1, "You found this Turbo Skylane at $369,000.", 0, 9), (1, "Is that the right price?", 10, 14),
+                   (2, "The report: it asks", 0, 3), (2, "$38,400 over its value,", 4, 8),
+                   (2, "even after", 9, 10), (2, "two price cuts.", 11, 13)],
  "demo_sr20n362": [(1, "You found this SR20 at $189,000.", 0, 10), (1, "How long has it been for sale?", 11, 17),
                    (2, "The report: more than 6 months,", 0, 5), (2, "3 price cuts.", 6, 8),
                    (2, "A typical one sells", 9, 12), (2, "in about 90 days.", 13, 16)],
@@ -1974,6 +1977,15 @@ DEMO = {
     # Report captured 2026-12-07: Listing history "Time on market: More than 6 months", "Price since first seen" tile; Time to Sell
     # & Pricing Trends (SR20 G1) "90 days median days to sale, from 6 recent sales"; value tile = ask ("At value"), so no value
     # claim. Doubt: TIME ON MARKET. campaign/demo/DATA_20261207_N362HE.md
+    # 2006 Cessna Turbo 182T Skylane N147AJ (serial T18208482 = FAA, dealer, ad 256449711, only ad for the tail). First seen May 19
+    # 2026 at $389,000; cuts Jun 3 -> $379,000, Jun 16 -> $369,000. Report captured 2026-12-12: Price tiles ask $369,000 "$38,400
+    # above value", value $330,600 (26 comparables, sold and for-sale groups agree within 1.1%), Estimated Market Value "$309,300 is
+    # a low opening offer. $330,600 is the most a buyer should pay." Doubt: PRICE. campaign/demo/DATA_20261212_N147AJ.md
+ "demo_t182n147": dict(hook="hook.jpg", back="back.jpg", label="2006 CESSNA TURBO 182 \u00b7 FOR SALE NOW", price="$369,000",
+     ask="IS THAT THE RIGHT PRICE?", ask_at=10, tail="N147AJ",
+     panels=[("ask.png", 2, "PRICE"), ("val.png", 6, None), ("offer.png", 9, "WHAT TO OFFER")],
+     calls=[(0, (44, 218, 312, 250), 4, None), (1, (48, 80, 380, 154), 8, None), (2, (16, 12, 397, 66), 11, None)],
+     chip1=("LISTED SINCE MAY \u00b7 2 CUTS", 11), stamp=("$38,400 ABOVE VALUE", 13)),
  "demo_sr20n362": dict(hook="hook.jpg", back="back.jpg", label="2002 CIRRUS SR20 \u00b7 FOR SALE NOW", price="$189,000",
      ask="HOW LONG HAS IT BEEN FOR SALE?", ask_at=11, tail="N362HE",
      panels=[("tom.png", 1, None), ("first.png", 6, None), ("sell.png", 9, "TIME TO SELL \u00b7 SR20 G1")],

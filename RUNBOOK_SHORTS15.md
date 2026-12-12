@@ -198,6 +198,11 @@ for sale right now (status active, last_seen_at within 4 days, US N-number, aski
   panels with two labels pushed the stamp onto the caption bar; keep the crops tight (~75-105 px tall) and label only one panel.
   Use a stamp that stays true on the post day ("LISTED SINCE APRIL"), not a day count captured a week earlier. Reject tails in
   kit files too (`grep -rhoE "\bN[0-9]{1,5}[A-Z]{0,2}\b"` over the kit: How to Buy cohorts, e.g. N657CB in Ep10).
+- PRICE with "what to offer" (demo_t182n147, 2006 Cessna Turbo 182T N147AJ, 2026-12-12 run for Fri 2026-12-18): sec_00 Asking and
+  Value tiles cropped singly (paint the 8 px neighbour slivers page colour 243,240,236) + the sec_06 line "$X is a low opening offer.
+  $Y is the most a buyer should pay." (crop 68,340,598,384). Speaking the offer made b2 6.8 s; keep it on screen. Reject tails whose
+  ad location is outside the US even with an N-number (N2439R, Denmark) and values marked "Estimate from limited data" (N9270X).
+  Run mux15.py / gen_music.py from $WORK with WORK exported (they write to the cwd).
 - Log format = REPORT DEMO, subformat = PRICE | TIME ON MARKET | SELLER | ACCIDENT RECORD | USAGE | ENGINE.
 
 ## 2. Script (≈30–36 words, three beats)
