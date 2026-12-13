@@ -57,6 +57,9 @@ Read memory `feedback-plain-language-videos`, `feedback-no-source-sites`, `feedb
   Fourth typical-cut edition `num_dol_sr22tcut` (2026-12-11 run for Sat 12-12, Director slot empty and tomorrow): Cirrus SR22
   Turbo, 80 of 200, $30,000; also drop ads with "SOLD" text, placeholder asks far below the model's range and managed-ownership /
   program ads from the denominator. Word anchors: b1 (0,5)/(6,10), b2 (0,6)/(7,12)/(13,17), money_at=10, ask_at=13. If
+  Fourth range edition `num_dol_sr22gap` (2026-12-13 run for Sun 12-20; Sat 12-19 skipped): 2005 Cirrus SR22 (non-turbo), 16 for
+  sale, $274,100 apart; `ask_at=10`, `money_at=3` ("almost"). With many dots the end labels now clear only their local stacks.
+  Scan model years first (count and gap per family/year, n >= 5) and prefer a large count; drop ads with "SOLD!" text.
   `lib/photos.py fetch` hangs (an Openverse 429 "throttled" makes it back off for minutes), call `photos.flickr_page("<query>")` directly, or take the Flickr page → `live.staticflickr.com/..._b.jpg` URL with a browser User-Agent.
   Keep `grid_note` and `subject` short (about 45 / 38 characters) or they run past the panel edge; drop parts planes and
   odd currency-converted first asks (count the cut from the next recorded price).

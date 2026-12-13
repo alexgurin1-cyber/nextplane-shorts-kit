@@ -257,6 +257,9 @@ CAPS = {
  "demo_sr22tn378": [(1, "You found this SR22T.", 0, 6), (1, "Do you know how this seller negotiates?", 7, 13),
                    (2, "The report: this dealer", 0, 3), (2, "usually sells in 55 days.", 4, 8),
                    (2, "This one: over 7 months,", 9, 13), (2, "three cuts.", 14, 15)],
+ "num_dol_sr22gap": [(1, "Buying a 2005 Cirrus SR22?", 0, 8), (1, "What should it cost?", 9, 12),
+                     (2, "Sixteen for sale,", 0, 2), (2, "almost $275,000 apart.", 3, 9),
+                     (2, "See what's behind yours.", 10, 13)],
  "num_dol_c172mgap": [(1, "Buying a 1974 Cessna 172M?", 0, 7), (1, "What should it cost?", 8, 11),
                       (2, "Six for sale,", 0, 2), (2, "$100,000 apart.", 3, 7),
                       (2, "See what's behind yours.", 8, 11)],
@@ -1706,6 +1709,17 @@ NUM = {
  # 2026-12-06 ONE DOLLAR FIGURE (post day Sun 2026-12-13), Cessna 172M Skyhawk model year 1974 (US, N-number, piston_single,
  # seen in the last 4 days, one row per tail; FAA year and serial match on all six; N9903V dropped: ad says under contract;
  # DATA: campaign/numbers/DATA_20261206.md): six for sale, asks $110,000 ... $210,000 -> top minus bottom $100,000.
+ # 2026-12-13 ONE DOLLAR FIGURE (post day Sun 2026-12-20), Cirrus SR22 (non-turbo; all G2) model year 2005 (US, N-number,
+ # piston_single, seen in the last 4 days, one row per tail; FAA year and serial match on both end points; N605CD dropped: ad
+ # says SOLD; DATA: campaign/numbers/DATA_20261213.md): sixteen for sale, asks $149,900 ... $424,000 -> top minus bottom $274,100.
+ "num_dol_sr22gap": dict(kind="WHAT SHOULD IT COST?", q1="BUYING A 2005", q2="CIRRUS SR22?", hook="hook.jpg", find="find.jpg",
+                         photo_note="PHOTO: REPRESENTATIVE SR22", dollar=True,
+                         subject="2005 CIRRUS SR22s FOR SALE", sub="ASKING PRICES · US · DEC 13, 2026",
+                         n=16, label="SAME MODEL · SAME YEAR", n_at=0,
+                         range=[149900, 255000, 264900, 279900, 289900, 294900, 294900, 304900, 329900, 344900, 344900,
+                                354900, 369900, 374900, 379000, 424000], axis=(100000, 450000, 50000),
+                         money=274100, money_at=3, m1="APART", m2="LOWEST vs HIGHEST ASK",
+                         stamp="SEE WHAT'S BEHIND YOURS", ask_at=10),
  "num_dol_c172mgap": dict(kind="WHAT SHOULD IT COST?", q1="BUYING A 1974", q2="CESSNA 172M?", hook="hook.jpg", find="find.jpg",
                           photo_note="PHOTO: REPRESENTATIVE SKYHAWK", dollar=True,
                           subject="1974 CESSNA 172Ms FOR SALE", sub="ASKING PRICES · US · DEC 6, 2026",
@@ -1827,8 +1841,10 @@ def scene_num(im, tt):
             r = 17 if end else 14
             d.line([x, y + r, x, AY], fill=(*(CYAN if end else OFF), int(150 * pa)), width=2)
             d.ellipse([x - r, y - r, x + r, y + r], fill=(*(CYAN if end else OFF), int(255 * pa)))
-            if end:
-                d.text((x, min(y - 44, ly)), money(v), font=SMB(30), fill=(*CYAN, int(255 * pa)), anchor="mm")
+            if end:   # 2026-12-13: label clears only the dot stacks under its own width (~80 px each side), not the tallest
+                      # stack anywhere — with 16 dots (num_dol_sr22gap) the global rule pushed "$149,900" onto the label row
+                loc = max([sum(1 for q in _pl[:i] if abs(q - xx) < 30) for i, xx in enumerate(_pl) if abs(xx - x) < 80] + [0])
+                d.text((x, min(y - 44, AY - 36 - 40 * loc - 44)), money(v), font=SMB(30), fill=(*CYAN, int(255 * pa)), anchor="mm")
         d.text((W / 2, AY + 80), "ONE DOT = ONE AIRPLANE FOR SALE", font=SMR(24), fill=(*GREY, int(255 * la)), anchor="mm")
         t1 = wt(2, c["money_at"]) - 0.1   # bracket from lowest to highest when the gap is spoken
         ba = ease((tt - t1) / 0.3) * la
