@@ -206,6 +206,13 @@ for sale right now (status active, last_seen_at within 4 days, US N-number, aski
   $Y is the most a buyer should pay." (crop 68,340,598,384). Speaking the offer made b2 6.8 s; keep it on screen. Reject tails whose
   ad location is outside the US even with an N-number (N2439R, Denmark) and values marked "Estimate from limited data" (N9270X).
   Run mux15.py / gen_music.py from $WORK with WORK exported (they write to the cwd).
+- USAGE doubt (first: demo_sr22n710, 2024 SR22 G7 N710PG, 2026-12-14 run for Mon 2026-12-21): find an ad that claims "personal
+  use" / "privately flown" and compare with the report's sec_18/19 "Recent tracked flights" tiles (tracked flights, annual
+  utilization) and the sec_20 "Flight mix" donut. Opening "You found this SR22. The ad says personal use only. Was it?" (price on
+  screen only). Voice only measured figures and the report's "heavy" band; never say "commercial" or "training" from the usage label
+  (here the mix was 98% cross-country). Paste the two tiles side by side (skip the home-base airport tile); the subtitle "FAA 50nm"
+  is cropped off. Two panels + chip + stamp: a third panel (asking tile) put the stamp on the caption bar, so "$X above value" became
+  the chip. Spare: N143WW 2018 SR22T, "No flights tracked, none in the last 24 months" (idle-airplane USAGE angle).
 - Log format = REPORT DEMO, subformat = PRICE | TIME ON MARKET | SELLER | ACCIDENT RECORD | USAGE | ENGINE.
 
 ## 2. Script (≈30–36 words, three beats)

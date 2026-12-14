@@ -242,6 +242,9 @@ CAPS = {
  "demo_pa46n6093": [(1, "You found this 2010 Piper Matrix.", 0, 5), (1, "How long has it been for sale?", 6, 12),
                     (2, "The report: over 6 months,", 0, 4), (2, "two cuts, $70,000 off,", 5, 9),
                     (2, "and it still asks more", 10, 14), (2, "than its estimated value.", 15, 18)],
+ "demo_sr22n710": [(1, "You found this SR22.", 0, 5), (1, "The ad says personal use only.", 6, 11), (1, "Was it?", 12, 13),
+                   (2, "The report: about", 0, 2), (2, "236 hours a year,", 3, 8), (2, "almost all", 9, 10),
+                   (2, "cross-country trips.", 11, 12), (2, "That's heavy use.", 13, 15)],
  "demo_t182n147": [(1, "You found this Turbo Skylane at $369,000.", 0, 9), (1, "Is that the right price?", 10, 14),
                    (2, "The report: it asks", 0, 3), (2, "$38,400 over its value,", 4, 8),
                    (2, "even after", 9, 10), (2, "two price cuts.", 11, 13)],
@@ -1997,6 +2000,15 @@ DEMO = {
     # 2026 at $389,000; cuts Jun 3 -> $379,000, Jun 16 -> $369,000. Report captured 2026-12-12: Price tiles ask $369,000 "$38,400
     # above value", value $330,600 (26 comparables, sold and for-sale groups agree within 1.1%), Estimated Market Value "$309,300 is
     # a low opening offer. $330,600 is the most a buyer should pay." Doubt: PRICE. campaign/demo/DATA_20261212_N147AJ.md
+    # 2024 Cirrus SR22 G7 N710PG (serial 9903 = FAA, dealer, ad 258114221, only ad for the tail). Ad: "exclusively personal use -
+    # never a leaseback, never a flight school". Report captured 2026-12-14: Recent tracked flights 144, annual utilization 236 hrs/yr
+    # (tracked, last 280 days); flight mix 98% cross country / 2% short-haul-training; usage pattern Heavy; Price tile ask $994,900
+    # "$64,100 above value" (value $930,800; on screen as the chip -- a third panel pushed the stamp onto the caption bar); listing history 3 cuts + 1 raise. Doubt: USAGE. campaign/demo/DATA_20261214_N710PG.md
+ "demo_sr22n710": dict(hook="hook.jpg", back="back.jpg", label="2024 CIRRUS SR22 \u00b7 FOR SALE NOW", price="$994,900",
+     ask="PERSONAL USE ONLY. WAS IT?", ask_at=6, tail="N710PG",
+     panels=[("fly.png", 2, "FLIGHT TRACKING"), ("mix.png", 9, None)],
+     calls=[(0, (505, 52, 750, 104), 5, None), (1, (400, 105, 830, 175), 11, None)],
+     chip1=("ASKS $64,100 ABOVE VALUE", 13), stamp=("HEAVY USE \u00b7 236 HRS/YR", 15)),
  "demo_t182n147": dict(hook="hook.jpg", back="back.jpg", label="2006 CESSNA TURBO 182 \u00b7 FOR SALE NOW", price="$369,000",
      ask="IS THAT THE RIGHT PRICE?", ask_at=10, tail="N147AJ",
      panels=[("ask.png", 2, "PRICE"), ("val.png", 6, None), ("offer.png", 9, "WHAT TO OFFER")],
