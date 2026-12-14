@@ -39,6 +39,7 @@ For the high-performance class, the jet and turboprop price guardrail still appl
   - email Alex that the capture login needs attention.
 
   Never ship an episode without the real report on screen.
+- **Lookup frames (2026-12-14):** the home-page N-number field is now `#home-field-single` (the old `#hero-nnumber` no longer exists). See `how_to_buy/ep14_matrix/src/capture_lookup14.py`.
 - Mask any private individual's name, for example with a PIL blur box over the owner or seller name when the seller is a person.
 
 ## 4. Accuracy cross-check before any section goes on screen
