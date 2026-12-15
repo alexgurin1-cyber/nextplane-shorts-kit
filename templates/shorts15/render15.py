@@ -61,6 +61,10 @@ NF = int(TOTAL * FPS)
 
 # ---------------- captions ----------------
 CAPS = {
+ "sow_c172a": [(1, "Do you know the selling strategy", 0, 5), (1, "of the owner behind this airplane?", 6, 11),
+          (2, "A private owner,", 0, 2), (2, "no other airplane", 3, 5), (2, "for sale this year.", 6, 9),
+          (2, "Six cuts since September,", 10, 13), (2, "$25,000 off.", 14, 16),
+          (3, "Before you call,", 0, 2), (3, "find out their strategy", 3, 6)],
  "sow_v35b": [(1, "Do you know the selling strategy", 0, 5), (1, "of the owner behind this airplane?", 6, 11),
           (2, "A private owner,", 0, 2), (2, "no other airplane", 3, 5), (2, "for sale this year.", 6, 9),
           (2, "Two cuts in November,", 10, 13), (2, "$22,000 off.", 14, 16),
@@ -474,7 +478,11 @@ def step_chart(d, box, pts, t_from, t_to, tt, ymin, ymax, a=1.0, hi_last=True, l
                 nx = pts[i + 1][0] if i + 1 < len(pts) else 1.0
                 mx = (X(f_) + X(nx)) / 2
                 if lab is not False:
-                    d.text((mx, Y(v_) - 22), money(v_), font=SMB(28), fill=(*OFF, int(255 * la * a)), anchor="ms")
+                    if i == len(pts) - 1 and X(1.0) - X(f_) < 170:
+                        # last step too short for a centred label (e.g. a cut days before capture): right-align it under the line
+                        d.text((X(1.0), Y(v_) + 46), money(v_), font=SMB(28), fill=(*OFF, int(255 * la * a)), anchor="rs")
+                    else:
+                        d.text((mx, Y(v_) - 22), money(v_), font=SMB(28), fill=(*OFF, int(255 * la * a)), anchor="ms")
                 if lab:
                     d.text((X(f_), y1 + 44), lab, font=SMR(24), fill=(*GREY, int(255 * la * a)), anchor="ms")
     return X, Y
@@ -2386,6 +2394,15 @@ SOW = {
      chips=[[("FOR SALE BY OWNER", 0), ("A PRIVATE OWNER", 1)], [("NO OTHER AIRPLANE FOR SALE IN 2026", 3)]],
      pts=[(0.0, 186500, "OCT 17"), (19 / 42, 179500, False), (27 / 42, 164500, "NOV 13")], ymin=155000, ymax=195000,
      off=(22000, 14), stamp=("2 CUTS IN NOVEMBER", 11)),
+ # N7176T 1959 Cessna 172A s/n 46776 (FAA serial match), registrant type 1 (individual) with 1 aircraft; ad tap_2458450
+ # seller_type private, seller name on 1 tail; first seen Jul 21 2026 at $130,000; cuts Sep 1 $129,000, Sep 9 $125,000,
+ # Sep 21 $120,000, Sep 29 $115,000, Nov 9 $110,000, Dec 13 $105,000 (aircraft_price_history); last seen Dec 13.
+ # x axis Jul 21 -> Dec 18 (150 days) so the last price label clears the panel edge; intermediate steps unlabelled.
+ "sow_c172a": dict(hook="hook.jpg", back="back.jpg", hook_chip="PRIVATE SELLER \u00b7 NAME WITHHELD", hook_at=8,
+     chips=[[("FOR SALE BY OWNER", 0), ("A PRIVATE OWNER", 1)], [("NO OTHER AIRPLANE FOR SALE IN 2026", 3)]],
+     pts=[(0.0, 130000, "JUL 21"), (42 / 150, 129000, False), (50 / 150, 125000, False), (62 / 150, 120000, False),
+          (70 / 150, 115000, False), (111 / 150, 110000, False), (145 / 150, 105000, "DEC 13")], ymin=96000, ymax=138000,
+     off=(25000, 14), stamp=("6 CUTS SINCE SEPT.", 11)),
 }
 
 def scene_sow(im, tt):

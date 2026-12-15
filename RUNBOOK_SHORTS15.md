@@ -114,6 +114,10 @@ airplane as the example. Alternate (check the last `subformat=` in `social_short
   60.5 days): Piper Arrow II, three cuts since September, 14.5 s at SPEED 1.1, same word anchors as sdl_f33a. Write stamps that
   stay true on the post day ("3 CUTS SINCE SEPT."), not a month count. `blur_reg.py --strong` goes BEFORE the file names.
   Flickr search via `photos.flickr_page()` directly (the Openverse/Commons path hung > 2 min).
+- Second OWNER clip `sow_c172a` (2026-12-15 run, post day Tue 2026-12-22): 1959 Cessna 172A, private individual, 6 cuts since
+  September, $130,000 -> $105,000; 14.9 s at SPEED 1.1, same word anchors as sow_v35b. With many cuts, label only the first and
+  last step (`False` for the rest); step_chart right-aligns a crowded last price label under the line. Say only the model family in
+  the caption ("This Cessna 172"), not year + variant, so the ad cannot be looked up. Spares: N305VP Lance, N6784N M20C.
 - Caption: the same question, the seller's numbers in one or two sentences, one sentence of buyer meaning inside the data, "plug the
   N-number into nextplane.us before you call", credits, <= 5 hashtags.
 
