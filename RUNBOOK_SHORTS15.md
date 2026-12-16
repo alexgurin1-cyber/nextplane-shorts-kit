@@ -136,6 +136,11 @@ twins/turboprops/jets. Needs >= 20 sold airplanes; show the count ("of 66 sold")
   and `basis` (one grey line under the model). Script: b1 the question (~3.8 s), b2 "About six weeks. One in four sellers cut the
   price before it sold.", b3 "Check yours. " + CTA, SPEED 1.1 → 14.2 s. Openverse 429s: `photos.flickr_page()` worked.
 
+- Second edition `liqa36` (2026-12-16 run, post day Wed 2026-12-23): Beechcraft A36 Bonanza (A36 + A36TC), 128 sold airplanes,
+  60 days (59.6), 46 of 128 cut; data pack `campaign/numbers/DATA_20261216.md` (includes a per-family scan query for picking the
+  next subject). "More than one in three" pushed the clip to 15.4 s; "Over one in three" with SPEED 1.1 gave 14.4 s. TTS beat
+  lengths vary ±0.4 s between takes: regenerate b2/b3 (delete `vo/<slug>_b2*`) before shortening the script.
+
 - Non-liquidity Wednesday after a LIQUIDITY one (2026-12-09 run, post day Wed 2026-12-16; Sat 12-12 skipped as the Director
   slot, 13–15 full): `num_dmg_c172` — DAMAGE HISTORY, question-first ("Will the ad mention an accident? Not always."), 17 of 254
   Cessna 172s with a serial-matched federal record, 9 ads silent; 14.7 s at SPEED 1.1 (regenerate only b3 when the total is a

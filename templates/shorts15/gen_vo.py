@@ -80,6 +80,12 @@ S={
  # 2026-12-02 daily run, BUYER EDUCATION / NUMBER — LIQUIDITY (post day Wed 2026-12-09): Mooney M20J (all M20J variants, family rule ^M20J),
 # one row per US N-number (final sale episode), Apr-Nov 2026 sold data, scan artifacts under 3 days dropped: 61 airplanes,
 # typical 45 days to sell, 16 of 61 (26%) had a price cut. Data pack campaign/numbers/DATA_20261202.md
+# 2026-12-16 daily run, BUYER EDUCATION / NUMBER — LIQUIDITY (post day Wed 2026-12-23): Beechcraft A36 Bonanza (A36 + A36TC, family ^A36),
+# one row per US N-number (final sale episode), Apr-Dec 2026 sold data, artifacts under 3 days dropped: 128 airplanes,
+# typical 59.6 days to sell, 46 of 128 (35.9%) had a price cut. Data pack campaign/numbers/DATA_20261216.md
+"liqa36":["How fast does an A thirty-six Bonanza sell, and how many sellers cut the price?",
+           "About two months. Over one in three sellers cut the price before it sold.",
+           "Check yours. "+CTA],
 "liqm20j":["How fast does a Mooney M twenty J sell, and how many sellers cut the price?",
            "About six weeks. One in four sellers cut the price before it sold.",
            "Check yours. "+CTA],
@@ -335,7 +341,7 @@ S["sow_c172a"]=["Do you know the selling strategy of the owner behind this airpl
 # usage: gen_vo.py [slug]  -> only that slug (no need to delete the pilot entries)
 if len(sys.argv) > 1: S = {sys.argv[1]: S[sys.argv[1]]}
 # optional per-slug delivery speed (ElevenLabs voice_settings.speed, 0.7-1.2) when a clip runs over 15.0 s at the default pace
-SPEED={"sow_c172a":1.1, "demo_sr22n710":1.1, "num_dol_sr22gap":1.1, "demo_t182n147":1.1, "num_dol_sr22tcut":1.1, "num_dmg_c172":1.1, "sdl_arrow":1.1, "demo_sr20n362":1.1, "num_dol_c172mgap":1.1, "demo_sr22n509":1.1, "demo_a36n256":1.1, "liqm20j":1.1, "demo_sr22n188":1.1, "demo_pa46n6093":1.1, "sow_v35b":1.1, "demo_sr20n643":1.1, "demo_sr22tn378":1.1, "demo_sr22n25":1.1, "sdl_f33a":1.1, "num_dol_g36gap":1.1, "num_dol_pa46cut":1.1, "num_dol_c182qgap":1.1, "num_dol_a36cut":1.1}
+SPEED={"liqa36":1.1, "sow_c172a":1.1, "demo_sr22n710":1.1, "num_dol_sr22gap":1.1, "demo_t182n147":1.1, "num_dol_sr22tcut":1.1, "num_dmg_c172":1.1, "sdl_arrow":1.1, "demo_sr20n362":1.1, "num_dol_c172mgap":1.1, "demo_sr22n509":1.1, "demo_a36n256":1.1, "liqm20j":1.1, "demo_sr22n188":1.1, "demo_pa46n6093":1.1, "sow_v35b":1.1, "demo_sr20n643":1.1, "demo_sr22tn378":1.1, "demo_sr22n25":1.1, "sdl_f33a":1.1, "num_dol_g36gap":1.1, "num_dol_pa46cut":1.1, "num_dol_c182qgap":1.1, "num_dol_a36cut":1.1}
 def gen(bid,text):
     if os.path.exists(f"{OUT}/{bid}.json"): return
     vs={"stability":0.62,"similarity_boost":0.85,"style":0.25,"use_speaker_boost":True}

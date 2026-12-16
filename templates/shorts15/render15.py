@@ -153,6 +153,10 @@ CAPS = {
  "liqwarrior": [(1, "Is a Piper Warrior liquid?", 0, 4),
                 (2, "About six weeks to sell.", 0, 4), (2, "Most sellers", 5, 6), (2, "never cut the price.", 7, 10),
                 (2, "And it holds its value.", 11, 15), (3, "Check yours.", 0, 1)],
+ "liqa36": [(1, "How fast does an", 0, 3), (1, "A36 Bonanza sell,", 4, 7),
+            (1, "and how many sellers", 8, 11), (1, "cut the price?", 12, 14),
+            (2, "About two months.", 0, 2), (2, "Over one in three", 3, 6), (2, "sellers cut the price", 7, 10),
+            (2, "before it sold.", 11, 13), (3, "Check yours.", 0, 1)],
  "liqm20j": [(1, "How fast does a", 0, 3), (1, "Mooney M20J sell,", 4, 8),
              (1, "and how many sellers", 9, 12), (1, "cut the price?", 13, 15),
              (2, "About six weeks.", 0, 2), (2, "One in four sellers", 3, 6), (2, "cut the price", 7, 9),
@@ -1478,6 +1482,13 @@ LIQ = {
  # 2026-10-24 (A11): family PA28-DAKOTA = Dakota + Turbo Dakota + Cherokee 235, 32 sold, 9 model years (1971-82); 57 d, 41% cut, 3.6%/yr
  # 2026-12-02 (BUYER EDUCATION, NUMBER — LIQUIDITY, post day 2026-12-09): Mooney M20J, 61 sold airplanes (one per N-number,
  # Apr-Nov 2026), typical 45 days, 16 of 61 cut. Question-form hook (chip/q1/q2) and a closing stamp instead of a verdict.
+ # 2026-12-16 (BUYER EDUCATION, NUMBER — LIQUIDITY, post day 2026-12-23): Beechcraft A36 Bonanza (A36 + A36TC), 128 sold airplanes
+ # (one per N-number, Apr-Dec 2026), typical 59.6 days (shown 60), 46 of 128 cut (35.9%, shown 36%). Data pack DATA_20261216.md
+ "liqa36": dict(model="BEECHCRAFT A36 BONANZA", q1="A36 BONANZA", q2="HOW FAST?", q2size=190, chip="HOW FAST DOES IT SELL?",
+                hook="hook.jpg", find="find.jpg", sold=128,
+                nums=[("60 DAYS", "TYPICAL TIME TO SELL", 1, "ABOUT TWO MONTHS"),
+                      ("36%", "SELLERS WHO CUT THE PRICE", 4, "46 OF 128 SOLD AIRPLANES")],
+                verdict="CHECK YOURS", vlabel="", verdict_at=12, basis="SOLD APR–DEC 2026 · ONE ROW PER AIRPLANE"),
  "liqm20j": dict(model="MOONEY M20J", q1="MOONEY M20J", q2="HOW FAST?", q2size=190, chip="HOW FAST DOES IT SELL?",
                  hook="hook.jpg", find="find.jpg", sold=61,
                  nums=[("45 DAYS", "TYPICAL TIME TO SELL", 1, "ABOUT SIX WEEKS"),
