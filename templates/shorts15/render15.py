@@ -262,6 +262,9 @@ CAPS = {
  "demo_sr22n509": [(1, "You found this SR22 at $325,000.", 0, 10), (1, "Was it always that price?", 11, 15),
                    (2, "The report: it was listed", 0, 4), (2, "at $489,000", 5, 9), (2, "in August.", 10, 11),
                    (2, "Five cuts since.", 12, 14)],
+ "demo_pa46n345": [(1, "You found this Malibu Mirage.", 0, 4), (1, "Has it ever been in an accident?", 5, 11),
+                   (2, "The report: yes,", 0, 2), (2, "two federal accident records.", 3, 6),
+                   (2, "Priced about $42,000", 7, 10), (2, "over value.", 11, 12)],
  "demo_a36n256": [(1, "You found this Bonanza.", 0, 3), (1, "Has it ever been in an accident?", 4, 10),
                   (2, "The report: yes,", 0, 2), (2, "a federal accident record,", 3, 6), (2, "2012.", 7, 8),
                   (2, "Priced about $43,000", 9, 12), (2, "over value.", 13, 14)],
@@ -1995,6 +1998,16 @@ DEMO = {
  # serial E-3081. Report captured 2026-12-03: Price tiles ask $459,900 "$42,800 above value", value $417,100, damage tile
  # "Report (Dec 31, 2012) - Federal accident database - Matched by serial number" (source word removed from the label).
  # Doubt: ACCIDENT RECORD. campaign/demo/DATA_20261203_N256DB.md
+ # 1990 Piper PA-46-350P Malibu Mirage N345RP (serial 4622096 = FAA 1990/4622096, dealer, ad 261933591, only ad for the tail,
+ # first seen Oct 31 2026, no price change). Ad text mentions no accident. Federal accident records ATL99LA052 (1999-03-14) and
+ # NYC08CA169 (2008-04-22), both serial 4622096. Report captured 2026-12-17: Price tiles ask $474,900 "$41,700 above value", value
+ # $433,200, damage tile "Report (Apr 22, 2008)" (source word removed from the label); accident section "2 records matched to this
+ # airframe by serial number" (case numbers painted out). Doubt: ACCIDENT RECORD. campaign/demo/DATA_20261217_N345RP.md
+ "demo_pa46n345": dict(hook="hook.jpg", back="back.jpg", label="1990 MALIBU MIRAGE \u00b7 FOR SALE NOW", price="$474,900",
+     ask="HAS IT EVER BEEN IN AN ACCIDENT?", ask_at=5, tail="N345RP",
+     panels=[("hdr.png", 2, "AT THE TOP OF THE REPORT"), ("recs.png", 5, None)],
+     calls=[(0, (24, 76, 500, 152), 4, None), (1, (12, 108, 230, 248), 6, None)],
+     chip1=("2 RECORDS \u00b7 1999 AND 2008", 6), stamp=("$41,700 ABOVE VALUE", 10)),
  "demo_a36n256": dict(hook="hook.jpg", back="back.jpg", label="1998 BONANZA A36 \u00b7 FOR SALE NOW", price="$459,900",
      ask="HAS IT EVER BEEN IN AN ACCIDENT?", ask_at=4, tail="N256DB",
      panels=[("hdr.png", 3, "AT THE TOP OF THE REPORT"), ("ask.png", 9, "PRICE")],
