@@ -227,6 +227,9 @@ for sale right now (status active, last_seen_at within 4 days, US N-number, aski
   number" + the date rows, case numbers painted page colour and the row divider redrawn); stamp "$X ABOVE VALUE", chip
   "2 RECORDS · <year> AND <year>". Years on screen only: b2 "The report: yes, two federal accident records. Priced about ... over
   value." gave 13.4 s. Spares: N79EM 2023 SR22 G6 (record Nov 2025), N57GX 2005 M20R (two events, two cuts).
+- TIME ON MARKET with the value tile (demo_sr22tn648, 2023 SR22T G6 N648RJ, 2026-12-18 run for Fri 2026-12-25): sec_04 "Time on
+  market" + "Price since first seen" tiles and the sec_00 Asking tile ("$X above value"), stamp "$X ABOVE VALUE", chip "1 CUT · $Y OFF";
+  price on screen only gives 13.9 s. Also reject N4441V: it is the nextplane.us sample aircraft report (may appear in explainer videos).
 - Log format = REPORT DEMO, subformat = PRICE | TIME ON MARKET | SELLER | ACCIDENT RECORD | USAGE | ENGINE.
 
 ## 2. Script (≈30–36 words, three beats)

@@ -262,6 +262,9 @@ CAPS = {
  "demo_sr22n509": [(1, "You found this SR22 at $325,000.", 0, 10), (1, "Was it always that price?", 11, 15),
                    (2, "The report: it was listed", 0, 4), (2, "at $489,000", 5, 9), (2, "in August.", 10, 11),
                    (2, "Five cuts since.", 12, 14)],
+ "demo_sr22tn648": [(1, "You found this SR22 Turbo.", 0, 6), (1, "How long has it been for sale?", 7, 13),
+                    (2, "The report: since April,", 0, 3), (2, "one price cut,", 4, 6),
+                    (2, "and it still asks", 7, 10), (2, "about $85,000 over its value.", 11, 16)],
  "demo_pa46n345": [(1, "You found this Malibu Mirage.", 0, 4), (1, "Has it ever been in an accident?", 5, 11),
                    (2, "The report: yes,", 0, 2), (2, "two federal accident records.", 3, 6),
                    (2, "Priced about $42,000", 7, 10), (2, "over value.", 11, 12)],
@@ -2003,6 +2006,11 @@ DEMO = {
  # NYC08CA169 (2008-04-22), both serial 4622096. Report captured 2026-12-17: Price tiles ask $474,900 "$41,700 above value", value
  # $433,200, damage tile "Report (Apr 22, 2008)" (source word removed from the label); accident section "2 records matched to this
  # airframe by serial number" (case numbers painted out). Doubt: ACCIDENT RECORD. campaign/demo/DATA_20261217_N345RP.md
+ "demo_sr22tn648": dict(hook="hook.jpg", back="back.jpg", label="2023 CIRRUS SR22T \u00b7 FOR SALE NOW", price="$980,000",
+     ask="HOW LONG HAS IT BEEN FOR SALE?", ask_at=7, tail="N648RJ",
+     panels=[("tom.png", 1, None), ("first.png", 4, None), ("ask.png", 10, "PRICE")],
+     calls=[(0, (12, 62, 476, 118), 3, None), (1, (12, 130, 570, 172), 6, None), (2, (28, 214, 300, 258), 14, None)],
+     chip1=("1 CUT \u00b7 $85,000 OFF", 6), stamp=("$84,800 ABOVE VALUE", 15)),
  "demo_pa46n345": dict(hook="hook.jpg", back="back.jpg", label="1990 MALIBU MIRAGE \u00b7 FOR SALE NOW", price="$474,900",
      ask="HAS IT EVER BEEN IN AN ACCIDENT?", ask_at=5, tail="N345RP",
      panels=[("hdr.png", 2, "AT THE TOP OF THE REPORT"), ("recs.png", 5, None)],
