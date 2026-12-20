@@ -274,6 +274,9 @@ CAPS = {
  "demo_sr22tn378": [(1, "You found this SR22T.", 0, 6), (1, "Do you know how this seller negotiates?", 7, 13),
                    (2, "The report: this dealer", 0, 3), (2, "usually sells in 55 days.", 4, 8),
                    (2, "This one: over 7 months,", 9, 13), (2, "three cuts.", 14, 15)],
+ "num_dol_v35gap": [(1, "Buying a 1966 V35 Bonanza?", 0, 6), (1, "What should it cost?", 7, 10),
+                    (2, "Eight for sale,", 0, 2), (2, "$170,000 apart.", 3, 8),
+                    (2, "See what's behind yours.", 9, 12)],
  "num_dol_sr22gap": [(1, "Buying a 2005 Cirrus SR22?", 0, 8), (1, "What should it cost?", 9, 12),
                      (2, "Sixteen for sale,", 0, 2), (2, "almost $275,000 apart.", 3, 9),
                      (2, "See what's behind yours.", 10, 13)],
@@ -1740,6 +1743,16 @@ NUM = {
  # 2026-12-13 ONE DOLLAR FIGURE (post day Sun 2026-12-20), Cirrus SR22 (non-turbo; all G2) model year 2005 (US, N-number,
  # piston_single, seen in the last 4 days, one row per tail; FAA year and serial match on both end points; N605CD dropped: ad
  # says SOLD; DATA: campaign/numbers/DATA_20261213.md): sixteen for sale, asks $149,900 ... $424,000 -> top minus bottom $274,100.
+ # 2026-12-20 ONE DOLLAR FIGURE (post day Sun 2026-12-27; Sat 12-26 skipped), Beechcraft V35 Bonanza model year 1966 (US,
+ # N-number, piston_single, seen in the last 4 days, one row per tail; FAA year and serial match on both end points; N9050S dropped:
+ # FAA year 1965; DATA: campaign/numbers/DATA_20261220.md): eight for sale, asks $80,000 ... $250,000 -> top minus bottom $170,000.
+ "num_dol_v35gap": dict(kind="WHAT SHOULD IT COST?", q1="BUYING A 1966", q2="V35 BONANZA?", hook="hook.jpg", find="find.jpg",
+                        photo_note="PHOTO: REPRESENTATIVE V-TAIL BONANZA", dollar=True,
+                        subject="1966 V35 BONANZAS FOR SALE", sub="ASKING PRICES · US · DEC 20, 2026",
+                        n=8, label="SAME MODEL · SAME YEAR", n_at=0,
+                        range=[80000, 105500, 129900, 135000, 145000, 219900, 229900, 250000], axis=(50000, 300000, 50000),
+                        money=170000, money_at=3, m1="APART", m2="LOWEST vs HIGHEST ASK",
+                        stamp="SEE WHAT'S BEHIND YOURS", ask_at=9),
  "num_dol_sr22gap": dict(kind="WHAT SHOULD IT COST?", q1="BUYING A 2005", q2="CIRRUS SR22?", hook="hook.jpg", find="find.jpg",
                          photo_note="PHOTO: REPRESENTATIVE SR22", dollar=True,
                          subject="2005 CIRRUS SR22s FOR SALE", sub="ASKING PRICES · US · DEC 13, 2026",
