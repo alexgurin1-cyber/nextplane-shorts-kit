@@ -262,6 +262,9 @@ CAPS = {
  "demo_sr22n509": [(1, "You found this SR22 at $325,000.", 0, 10), (1, "Was it always that price?", 11, 15),
                    (2, "The report: it was listed", 0, 4), (2, "at $489,000", 5, 9), (2, "in August.", 10, 11),
                    (2, "Five cuts since.", 12, 14)],
+ "demo_sr22n604": [(1, "You found this SR22.", 0, 5), (1, "How much engine is left for the money?", 6, 13),
+                   (2, "The report: over 2,500", 0, 4), (2, "engine hours,", 5, 6), (2, "almost 3 times typical.", 7, 10),
+                   (2, "$70,000 off", 11, 13), (2, "its value.", 14, 15)],
  "demo_sr22tn648": [(1, "You found this SR22 Turbo.", 0, 6), (1, "How long has it been for sale?", 7, 13),
                     (2, "The report: since April,", 0, 3), (2, "one price cut,", 4, 6),
                     (2, "and it still asks", 7, 10), (2, "about $85,000 over its value.", 11, 16)],
@@ -2019,6 +2022,15 @@ DEMO = {
  # NYC08CA169 (2008-04-22), both serial 4622096. Report captured 2026-12-17: Price tiles ask $474,900 "$41,700 above value", value
  # $433,200, damage tile "Report (Apr 22, 2008)" (source word removed from the label); accident section "2 records matched to this
  # airframe by serial number" (case numbers painted out). Doubt: ACCIDENT RECORD. campaign/demo/DATA_20261217_N345RP.md
+ # 2004 Cirrus SR22 G2 N604HB (serial 1223, dealer ad tap_2459549, only ad for the tail, first seen Aug 21 2026 at $289,900, no
+ # price change; 2,517 h on the engine since new; ad says "continue flying on free equity"). Report captured 2026-12-21: value
+ # $236,300 (43 sold + 40 for sale G2 comps, groups agree within 1.2%), ask $53,600 above; line by line "Engine 2,517 hours against
+ # 921 typical" -$70,700. Doubt: ENGINE. campaign/demo/DATA_20261221_N604HB.md
+ "demo_sr22n604": dict(hook="hook.jpg", back="back.jpg", label="2004 CIRRUS SR22 \u00b7 FOR SALE NOW", price="$289,900",
+     ask="HOW MUCH ENGINE IS LEFT?", ask_at=6, tail="N604HB",
+     panels=[("eng.png", 2, "WHY THE VALUE, LINE BY LINE"), ("ask.png", 13, "PRICE")],
+     calls=[(0, (28, 158, 342, 194), 5, None), (0, (726, 136, 878, 176), 11, None), (1, (24, 224, 288, 258), 14, None)],
+     chip1=("2,517 ENGINE HOURS \u00b7 921 TYPICAL", 7), stamp=("$53,600 ABOVE VALUE", 14)),
  "demo_sr22tn648": dict(hook="hook.jpg", back="back.jpg", label="2023 CIRRUS SR22T \u00b7 FOR SALE NOW", price="$980,000",
      ask="HOW LONG HAS IT BEEN FOR SALE?", ask_at=7, tail="N648RJ",
      panels=[("tom.png", 1, None), ("first.png", 4, None), ("ask.png", 10, "PRICE")],

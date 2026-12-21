@@ -234,6 +234,13 @@ for sale right now (status active, last_seen_at within 4 days, US N-number, aski
 - TIME ON MARKET with the value tile (demo_sr22tn648, 2023 SR22T G6 N648RJ, 2026-12-18 run for Fri 2026-12-25): sec_04 "Time on
   market" + "Price since first seen" tiles and the sec_00 Asking tile ("$X above value"), stamp "$X ABOVE VALUE", chip "1 CUT · $Y OFF";
   price on screen only gives 13.9 s. Also reject N4441V: it is the nextplane.us sample aircraft report (may appear in explainer videos).
+- ENGINE with the line-by-line row (demo_sr22n604, 2004 SR22 G2 N604HB, 2026-12-21 run for Mon 2026-12-28; Sat 12-26 skipped):
+  the V2 report has no "PAST TBO" adjustments box; use sec_10 "Why $X, line by line" — paste the "Typical <year> <model>" row and
+  the "Engine <h> hours against <n> typical" row (label crop x 70-350, value crop x 1420-1528) onto a 560-px white panel with 36 px
+  right padding (else the callout clips the last digit), plus the sec_00 Asking tile. Callout boxes at x0 24-28 (panel px). b2
+  "The report: over twenty-five hundred engine hours, almost three times typical. Seventy thousand off its value." -> 14.9 s after
+  regenerating b3 twice (15.03 s first). Reject values headed "ESTIMATE FROM LIMITED DATA" in sec_06 (N214CD, 3 comps). Candidate
+  query: active priority singles sorted by engine_time_smoh desc. Spares: N662DS 2006 DA40 (3,100 h), N289P 2007 Saratoga II TC.
 - Log format = REPORT DEMO, subformat = PRICE | TIME ON MARKET | SELLER | ACCIDENT RECORD | USAGE | ENGINE.
 
 ## 2. Script (≈30–36 words, three beats)
