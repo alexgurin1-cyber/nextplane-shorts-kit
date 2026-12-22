@@ -69,6 +69,10 @@ CAPS = {
           (2, "A private owner,", 0, 2), (2, "no other airplane", 3, 5), (2, "for sale this year.", 6, 9),
           (2, "Two cuts in November,", 10, 13), (2, "$22,000 off.", 14, 16),
           (3, "Before you call,", 0, 2), (3, "find out their strategy", 3, 6)],
+ "sdl_c182t": [(1, "Do you know the selling strategy", 0, 5), (1, "of the dealer behind this airplane?", 6, 11),
+          (2, "Two in three of its ads", 0, 5), (2, "show no price.", 6, 8), (2, "They sell in five weeks.", 9, 13),
+          (2, "This Skylane:", 14, 15), (2, "no price since May.", 16, 19),
+          (3, "Before you call the broker,", 0, 4), (3, "find out their strategy", 5, 8)],
  "sdl_arrow": [(1, "Do you know the selling strategy", 0, 5), (1, "of the dealer behind this airplane?", 6, 11),
           (2, "This one asks", 0, 2), (2, "12% over market,", 3, 6), (2, "then cuts half.", 7, 9),
           (2, "This Arrow:", 10, 11), (2, "three cuts since September.", 12, 15),
@@ -2393,6 +2397,16 @@ def scene_llc6(im, tt):
 # (scored_listings >= 5 for ask vs market and cut share, sold_total >= 5 for days to sell). Rows: (value, label, beat-2 word,
 # typical-dealer value). Never the dealer's name/city/state, the tail, or the example airplane's asking price.
 DLR = {
+ # dealer c95bd3be-534a-4de4-ac63-35bcb07f9c17 (VOLUME DEALER; snapshot 2026-12-01 listings_total 202, sold_total 132), restated
+ # per AIRPLANE (distinct US N-numbers across both data sources, query in campaign/seller/DATA_20261222_sdl_c182t.md): 120
+ # airplanes since Apr 13 2026 (119 single-engine), 83 sold, median 37 days first seen -> sold, 81 of 120 (67.5%) never showed a
+ # price in any ad. Typical dealer (238 dealers with >= 5 sold airplanes, same method): 13 airplanes, 64 days, 3.6% no price.
+ # The table's 1.4% cut share is NOT used: with no price in most ads a cut cannot be recorded. Example: 2005 Cessna 182T N2131A
+ # (s/n 18281649 = FAA), ads 223929713 (May 2) and tap_2417739 (Aug 13), no price in either, still listed Dec 21.
+ "sdl_c182t": dict(hook="hook.jpg", back="back.jpg", head="83 OF THEIR AIRPLANES SOLD SINCE APRIL", hook_at=8,
+     rows=[("68%", "OF THEIR AIRPLANES: NO PRICE IN THE AD", 0, "4%"), ("37 DAYS", "THEIR AIRPLANES USUALLY SELL IN", 10, "64 DAYS"),
+           ("120", "AIRPLANES LISTED SINCE APRIL", 12, "13")],
+     stamp=("THIS SKYLANE: NO PRICE SINCE MAY", 14), kind="VOLUME DEALER"),
  # dealer 1b741924-1c8f-41ee-a8f9-a7eb98e747e7, snapshot 2026-12-01: first listing Apr 14 2026, 43 listings, 20 sold,
  # avg ask +11.77% vs market (15 scored), 47.8% with a price cut, median 75.5 days to sell. Typical dealer (same snapshot):
  # +2.84% (n=53), 25% cut, 60.5 days (n=250). Example: 1976 Piper Arrow II N6999J (ad 259701799, s/n 28R-7635373), first

@@ -357,10 +357,13 @@ S["sow_v35b"]=["Do you know the selling strategy of the owner behind this airpla
 S["sow_c172a"]=["Do you know the selling strategy of the owner behind this airplane?",
  "A private owner, no other airplane for sale this year. Six cuts since September, twenty-five thousand off.",
  "Before you call, find out their strategy at NextPlane dot U S."]
+S["sdl_c182t"]=["Do you know the selling strategy of the dealer behind this airplane?",
+ "Two in three of its ads show no price. They sell in five weeks. This Skylane: no price since May.",
+ "Before you call the broker, find out their strategy at NextPlane dot U S."]
 # usage: gen_vo.py [slug]  -> only that slug (no need to delete the pilot entries)
 if len(sys.argv) > 1: S = {sys.argv[1]: S[sys.argv[1]]}
 # optional per-slug delivery speed (ElevenLabs voice_settings.speed, 0.7-1.2) when a clip runs over 15.0 s at the default pace
-SPEED={"demo_sr22n604":1.1, "num_dol_v35gap":1.1, "demo_sr22tn648":1.1, "demo_pa46n345":1.1, "liqa36":1.1, "sow_c172a":1.1, "demo_sr22n710":1.1, "num_dol_sr22gap":1.1, "demo_t182n147":1.1, "num_dol_sr22tcut":1.1, "num_dmg_c172":1.1, "sdl_arrow":1.1, "demo_sr20n362":1.1, "num_dol_c172mgap":1.1, "demo_sr22n509":1.1, "demo_a36n256":1.1, "liqm20j":1.1, "demo_sr22n188":1.1, "demo_pa46n6093":1.1, "sow_v35b":1.1, "demo_sr20n643":1.1, "demo_sr22tn378":1.1, "demo_sr22n25":1.1, "sdl_f33a":1.1, "num_dol_g36gap":1.1, "num_dol_pa46cut":1.1, "num_dol_c182qgap":1.1, "num_dol_a36cut":1.1}
+SPEED={"sdl_c182t":1.1, "demo_sr22n604":1.1, "num_dol_v35gap":1.1, "demo_sr22tn648":1.1, "demo_pa46n345":1.1, "liqa36":1.1, "sow_c172a":1.1, "demo_sr22n710":1.1, "num_dol_sr22gap":1.1, "demo_t182n147":1.1, "num_dol_sr22tcut":1.1, "num_dmg_c172":1.1, "sdl_arrow":1.1, "demo_sr20n362":1.1, "num_dol_c172mgap":1.1, "demo_sr22n509":1.1, "demo_a36n256":1.1, "liqm20j":1.1, "demo_sr22n188":1.1, "demo_pa46n6093":1.1, "sow_v35b":1.1, "demo_sr20n643":1.1, "demo_sr22tn378":1.1, "demo_sr22n25":1.1, "sdl_f33a":1.1, "num_dol_g36gap":1.1, "num_dol_pa46cut":1.1, "num_dol_c182qgap":1.1, "num_dol_a36cut":1.1}
 def gen(bid,text):
     if os.path.exists(f"{OUT}/{bid}.json"): return
     vs={"stability":0.62,"similarity_boost":0.85,"style":0.25,"use_speaker_boost":True}

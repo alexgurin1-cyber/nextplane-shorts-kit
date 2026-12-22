@@ -122,6 +122,14 @@ airplane as the example. Alternate (check the last `subformat=` in `social_short
   September, $130,000 -> $105,000; 14.9 s at SPEED 1.1, same word anchors as sow_v35b. With many cuts, label only the first and
   last step (`False` for the rest); step_chart right-aligns a crowded last price label under the line. Say only the model family in
   the caption ("This Cessna 172"), not year + variant, so the ad cannot be looked up. Spares: N305VP Lance, N6784N M20C.
+- Third DEALER clip `sdl_c182t` (2026-12-22 run, post day Tue 2026-12-29; VOLUME DEALER c95bd3be…): **check the table against
+  the raw ads before using it.** dealer_stats_monthly counts ADS (202 = 120 airplanes, most on both data sources) and its cut share
+  (1.4%) was an artifact: 2 in 3 of the dealer's airplanes never showed a price, so no cut could be recorded. Restate per airplane
+  (distinct US N-numbers; query in `campaign/seller/DATA_20261222_sdl_c182t.md`) and compute the typical dealer the same way
+  (dealers with >= 5 sold airplanes: 13 airplanes, 64 days, 3.6% no price). A new measurable behaviour, NO PRICE IN THE AD, became
+  the clip ("Two in three of its ads show no price. They sell in five weeks. This Skylane: no price since May."; 14.2 s at SPEED
+  1.1). UK photos carry the registration under the wing too: blur it. HOLDS FIRM dealer b6501071… is the pilot dealer (N735AB,
+  posted 2026-11-15): usable from 2027-01-10.
 - Caption: the same question, the seller's numbers in one or two sentences, one sentence of buyer meaning inside the data, "plug the
   N-number into nextplane.us before you call", credits, <= 5 hashtags.
 
