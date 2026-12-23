@@ -223,6 +223,10 @@ CAPS = {
  "num_trn_sr20": [(1, "Shopping for a Cirrus SR20?", 0, 6),
                   (2, "Nearly one in three", 0, 3), (2, "shows signs of a training past.", 4, 9),
                   (2, "Most averaged over 250 hours a year.", 10, 18), (2, "Is yours one of them?", 19, 23)],
+ "num_trn_da40": [(1, "Buying a Diamond DA40?", 0, 5), (1, "Was it a trainer?", 6, 9),
+                  (2, "More than one in three", 0, 4), (2, "shows signs of a training past.", 5, 10),
+                  (2, "14 averaged over", 11, 13), (2, "250 hours a year.", 14, 19),
+                  (2, "Is yours one of them?", 20, 24)],
  "num_trn_c172": [(1, "Shopping for a Cessna 172?", 0, 5),
                   (2, "Nearly one in five", 0, 3), (2, "shows signs of a training past.", 4, 9),
                   (2, "16 are still registered", 10, 13), (2, "to a flight school or club.", 14, 19),
@@ -1708,6 +1712,13 @@ NUM = {
  # 2026-11-12 TRAINING HISTORY, Cessna 172 family (DATA: campaign/numbers/DATA_20261112.md): tails seen in the last 7 days;
  # strict count: >250 h/yr (builds <= 2024) OR school/club-registered OR serial-matched instructional accident OR ad words
  # that describe the airplane's own past (4 of 13 ad hits held; suitability phrases dropped)
+ # 2026-12-23 TRAINING HISTORY, Diamond DA40 family (DA40 / DA40 NG / XL / XLS / FP; DATA: campaign/numbers/DATA_20261223.md):
+ # tails seen in the last 7 days; strict count after row check (1 negated ad-word hit dropped)
+ "num_trn_da40": dict(kind="TRAINER CHECK", q1="BUYING A", q2="DIAMOND DA40?", hook="hook.jpg", find="find.jpg",
+                      subject="DIAMOND DA40s FOR SALE", sub="US · DEC 23, 2026",
+                      n=15, of=40, label="SHOW SIGNS OF A TRAINING PAST", plain="MORE THAN 1 IN 3", n_at=0,
+                      grid_note="EACH DOT = 1% OF THE DA40s FOR SALE",
+                      second=("14", "AVERAGED OVER 250 HOURS", "A YEAR SINCE BUILT", 11), ask_at=20),
  "num_trn_c172": dict(kind="TRAINER CHECK", q1="SHOPPING FOR A", q2="CESSNA 172?", hook="hook.jpg", find="find.jpg",
                       subject="CESSNA 172s FOR SALE", sub="US · NOV 12, 2026",
                       n=38, of=202, label="SHOW SIGNS OF A TRAINING PAST", plain="NEARLY 1 IN 5", n_at=0,

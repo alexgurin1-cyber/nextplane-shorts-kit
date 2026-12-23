@@ -61,7 +61,8 @@ with base as materialized (
   select b.*,
     (ttaf > 0 and year between 1940 and extract(year from current_date)::int - 2 and ttaf::numeric / greatest(extract(year from current_date)::int - year, 1) > 250) hi_hours,
     (d ~* '(flight school|leaseback|lease back|part 141|flying club|club (aircraft|airplane|plane)|rental (history|fleet|aircraft|airplane|use)|used (for|in|as a) (flight )?(training|trainer|rental)|training fleet|school (aircraft|airplane|plane))'
-       and d !~* '(never|no|not|non)[ -](been )?(a |used (as|for|in) (a )?)?(flight school|rental|leaseback|lease back|trainer|training)') ad_hist,
+       and d !~* '(never|no|not|non)[ -](been )?(a |used (as|for|in) (a )?)?(flight )?(flight school|rental|leaseback|lease back|trainer|training)') ad_hist,
+    -- 2026-12-23: (flight )? added - "has never been used for flight training" (N318PS DA40 NG) slipped through
     (b.nn in (select nn from s)) school_owner,
     exists (select 1 from i where i.reg=b.reg and i.sn<>'' and i.sn = upper(regexp_replace(coalesce(b.serial_number,''),'[^A-Za-z0-9]','','g'))) inst_record
   from base b)

@@ -158,6 +158,10 @@ twins/turboprops/jets. Needs >= 20 sold airplanes; show the count ("of 66 sold")
   Cessna 172s with a serial-matched federal record, 9 ads silent; 14.7 s at SPEED 1.1 (regenerate only b3 when the total is a
   hair over 15.0 s — its length varies 3.3–3.8 s). Pick the least recently used non-liquidity kind. Flickr image downloads need
   `photos.BROWSER` headers (plain UA → 403).
+- Second non-liquidity Wednesday (2026-12-23 run, post day Wed 2026-12-30; Sat 12-26 skipped, 12-27..29 full): `num_trn_da40` —
+  TRAINING HISTORY (least recently used kind), Diamond DA40 family (`DA ?-?40`, 40 for sale), question-first ("Buying a Diamond D A
+  forty? Was it a trainer?"), 15 of 40, 14 over 250 h/yr; 14.8 s at SPEED 1.1. The negation filter missed "never been used for
+  flight training" (fixed in numbers.sql). Data pack `campaign/numbers/DATA_20261223.md`.
 
 ## 1d. REPORT DEMO (Mon/Thu/Fri — Alex, 2026-11-16; first edition demo_sr22n656, 2026-11-17)
 Positioning: "Know what to offer before you call the seller", $29 per airplane. Show the live report on ONE single-engine piston
