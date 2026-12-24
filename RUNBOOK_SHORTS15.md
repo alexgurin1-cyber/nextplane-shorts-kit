@@ -253,6 +253,12 @@ for sale right now (status active, last_seen_at within 4 days, US N-number, aski
   "The report: over twenty-five hundred engine hours, almost three times typical. Seventy thousand off its value." -> 14.9 s after
   regenerating b3 twice (15.03 s first). Reject values headed "ESTIMATE FROM LIMITED DATA" in sec_06 (N214CD, 3 comps). Candidate
   query: active priority singles sorted by engine_time_smoh desc. Spares: N662DS 2006 DA40 (3,100 h), N289P 2007 Saratoga II TC.
+- PRICE on a Bonanza (demo_g36n170, 2008 G36 N170RC, 2026-12-24 run for Thu 2026-12-31; Sat 12-26 skipped, 12-27..30 full): same
+  three panels as demo_t182n147 (sec_00 ask + value tiles, sec_06 offer line); 14.8 s at SPEED 1.1 with "about a hundred five
+  thousand" spoken and $104,700 on screen. The offer callout must stop at x1 <= ~393 (panel px) or it clips the "$" of the
+  second figure: measure word gaps in offer.png first. The report ignores sub-1% moves (a $5,000 step on $685,000): say the
+  report's cut count, not the DB's. Candidate filter: single active ad, >= 3 cuts, no raises (drops jitter tails). No CC G36
+  photo on Flickr ("G36" = rifles), Commons/Openverse 429: A36 photos (same airframe) labelled "representative Bonanza 36s".
 - Log format = REPORT DEMO, subformat = PRICE | TIME ON MARKET | SELLER | ACCIDENT RECORD | USAGE | ENGINE.
 
 ## 2. Script (≈30–36 words, three beats)

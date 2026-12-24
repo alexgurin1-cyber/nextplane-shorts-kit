@@ -270,6 +270,9 @@ CAPS = {
  "demo_sr22n509": [(1, "You found this SR22 at $325,000.", 0, 10), (1, "Was it always that price?", 11, 15),
                    (2, "The report: it was listed", 0, 4), (2, "at $489,000", 5, 9), (2, "in August.", 10, 11),
                    (2, "Five cuts since.", 12, 14)],
+ "demo_g36n170": [(1, "You found this G36 Bonanza at $660,000.", 0, 10), (1, "Is that the right price?", 11, 15),
+                  (2, "The report: it asks", 0, 3), (2, "$104,700 over its value,", 4, 11),
+                  (2, "even after", 12, 13), (2, "two price cuts.", 14, 16)],
  "demo_sr22n604": [(1, "You found this SR22.", 0, 5), (1, "How much engine is left for the money?", 6, 13),
                    (2, "The report: over 2,500", 0, 4), (2, "engine hours,", 5, 6), (2, "almost 3 times typical.", 7, 10),
                    (2, "$70,000 off", 11, 13), (2, "its value.", 14, 15)],
@@ -2041,6 +2044,12 @@ DEMO = {
  # price change; 2,517 h on the engine since new; ad says "continue flying on free equity"). Report captured 2026-12-21: value
  # $236,300 (43 sold + 40 for sale G2 comps, groups agree within 1.2%), ask $53,600 above; line by line "Engine 2,517 hours against
  # 921 typical" -$70,700. Doubt: ENGINE. campaign/demo/DATA_20261221_N604HB.md
+ # 2026-12-24 run (post day Thu 2026-12-31): 2008 G36 Bonanza N170RC, PRICE doubt; sec_00 ask/value tiles + sec_06 offer line.
+ "demo_g36n170": dict(hook="hook.jpg", back="back.jpg", label="2008 BEECHCRAFT G36 BONANZA \u00b7 FOR SALE NOW", price="$660,000",
+     ask="IS THAT THE RIGHT PRICE?", ask_at=11, tail="N170RC",
+     panels=[("ask.png", 2, "PRICE"), ("val.png", 9, None), ("offer.png", 12, "WHAT TO OFFER")],
+     calls=[(0, (44, 210, 318, 250), 5, None), (1, (48, 80, 380, 158), 10, None), (2, (16, 10, 393, 68), 13, None)],
+     chip1=("LISTED SINCE AUGUST \u00b7 2 CUTS", 14), stamp=("$104,700 ABOVE VALUE", 16)),
  "demo_sr22n604": dict(hook="hook.jpg", back="back.jpg", label="2004 CIRRUS SR22 \u00b7 FOR SALE NOW", price="$289,900",
      ask="HOW MUCH ENGINE IS LEFT?", ask_at=6, tail="N604HB",
      panels=[("eng.png", 2, "WHY THE VALUE, LINE BY LINE"), ("ask.png", 13, "PRICE")],
