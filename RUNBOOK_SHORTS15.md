@@ -64,6 +64,10 @@ Read memory `feedback-plain-language-videos`, `feedback-no-source-sites`, `feedb
   sale, $170,000 apart, 13.7 s. Drop tails whose FAA year differs from the ad year even when the serial matches (N9050S, FAA 1965);
   ad model labels can be wrong (a 1966 ad titled "V35B") — trust FAA year + serial. Spares from the scan: 1981 M20J (10, $165,500),
   1975 182P (9, $101,000), 1978 172N (11, $110,000).
+  Fifth typical-cut edition `num_dol_c172cut` (2026-12-25 run for Sat 12-26, Director slot empty and tomorrow): Cessna 172
+  family, 71 of 181, $15,000 (median 10% of first ask), 14.4 s at SPEED 1.1, word anchors as c182cut. Ad text drops matter on
+  172s: 12 of 193 ads read SOLD / UNDER CONTRACT / AUCTION at the start of the text (keep "sold as is", "sold with fresh annual").
+  `substring(... from '...(sold|...)...')` returns only the capture group: use `(?:...)` to read the context.
   `lib/photos.py fetch` hangs (an Openverse 429 "throttled" makes it back off for minutes), call `photos.flickr_page("<query>")` directly, or take the Flickr page → `live.staticflickr.com/..._b.jpg` URL with a browser User-Agent.
   Keep `grid_note` and `subject` short (about 45 / 38 characters) or they run past the panel edge; drop parts planes and
   odd currency-converted first asks (count the cut from the next recorded price).
