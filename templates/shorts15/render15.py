@@ -270,6 +270,9 @@ CAPS = {
  "demo_sr22n509": [(1, "You found this SR22 at $325,000.", 0, 10), (1, "Was it always that price?", 11, 15),
                    (2, "The report: it was listed", 0, 4), (2, "at $489,000", 5, 9), (2, "in August.", 10, 11),
                    (2, "Five cuts since.", 12, 14)],
+ "demo_sr20n47": [(1, "You found this SR20.", 0, 5), (1, "When did it last fly?", 6, 10),
+                  (2, "The report: two tracked", 0, 3), (2, "flights in the last year,", 4, 8), (2, "none in 8 months.", 9, 12),
+                  (2, "It asks $53,000", 13, 16), (2, "over its value.", 17, 19)],
  "demo_g36n170": [(1, "You found this G36 Bonanza at $660,000.", 0, 10), (1, "Is that the right price?", 11, 15),
                   (2, "The report: it asks", 0, 3), (2, "$104,700 over its value,", 4, 11),
                   (2, "even after", 12, 13), (2, "two price cuts.", 14, 16)],
@@ -2057,6 +2060,14 @@ DEMO = {
  # $236,300 (43 sold + 40 for sale G2 comps, groups agree within 1.2%), ask $53,600 above; line by line "Engine 2,517 hours against
  # 921 typical" -$70,700. Doubt: ENGINE. campaign/demo/DATA_20261221_N604HB.md
  # 2026-12-24 run (post day Thu 2026-12-31): 2008 G36 Bonanza N170RC, PRICE doubt; sec_00 ask/value tiles + sec_06 offer line.
+    # 2026-12-26 run (post day Fri 2027-01-01): 2010 SR20 G3 N47TP, USAGE doubt (idle airplane). sec_18 "Flight Hours by Period"
+    # rows (label + value crops pasted on one panel) and the sec_00 USE TYPE tile cut to its headline ("2.5 flights a month" is the
+    # 24-month average and would read as a contradiction); value on screen as the stamp.
+ "demo_sr20n47": dict(hook="hook.jpg", back="back.jpg", label="2010 CIRRUS SR20 \u00b7 FOR SALE NOW", price="$319,000",
+     ask="WHEN DID IT LAST FLY?", ask_at=6, tail="N47TP",
+     panels=[("periods.png", 2, "FLIGHT TRACKING"), ("use.png", 9, None)],
+     calls=[(0, (540, 168, 880, 222), 4, None), (0, (540, 98, 880, 152), 9, None), (1, (12, 80, 610, 150), 11, None)],
+     chip1=("2 FLIGHTS IN 12 MONTHS", 5), stamp=("$53,000 ABOVE VALUE", 15)),
  "demo_g36n170": dict(hook="hook.jpg", back="back.jpg", label="2008 BEECHCRAFT G36 BONANZA \u00b7 FOR SALE NOW", price="$660,000",
      ask="IS THAT THE RIGHT PRICE?", ask_at=11, tail="N170RC",
      panels=[("ask.png", 2, "PRICE"), ("val.png", 9, None), ("offer.png", 12, "WHAT TO OFFER")],
