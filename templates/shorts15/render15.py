@@ -291,6 +291,9 @@ CAPS = {
  "demo_sr22tn378": [(1, "You found this SR22T.", 0, 6), (1, "Do you know how this seller negotiates?", 7, 13),
                    (2, "The report: this dealer", 0, 3), (2, "usually sells in 55 days.", 4, 8),
                    (2, "This one: over 7 months,", 9, 13), (2, "three cuts.", 14, 15)],
+ "num_dol_a36gap": [(1, "Buying a 1981 A36 Bonanza?", 0, 6), (1, "What should it cost?", 7, 10),
+                    (2, "Six for sale,", 0, 2), (2, "over $160,000 apart.", 3, 9),
+                    (2, "See what's behind yours.", 10, 13)],
  "num_dol_v35gap": [(1, "Buying a 1966 V35 Bonanza?", 0, 6), (1, "What should it cost?", 7, 10),
                     (2, "Eight for sale,", 0, 2), (2, "$170,000 apart.", 3, 8),
                     (2, "See what's behind yours.", 9, 12)],
@@ -1773,6 +1776,16 @@ NUM = {
  # 2026-12-20 ONE DOLLAR FIGURE (post day Sun 2026-12-27; Sat 12-26 skipped), Beechcraft V35 Bonanza model year 1966 (US,
  # N-number, piston_single, seen in the last 4 days, one row per tail; FAA year and serial match on both end points; N9050S dropped:
  # FAA year 1965; DATA: campaign/numbers/DATA_20261220.md): eight for sale, asks $80,000 ... $250,000 -> top minus bottom $170,000.
+ # 2026-12-27 ONE DOLLAR FIGURE (post day Sun 2027-01-03; Sat 01-02 skipped), Beechcraft A36 Bonanza model year 1981 (US,
+ # N-number, piston_single, seen in the last 4 days, one row per tail; A36TC excluded; FAA year and serial match on all six;
+ # DATA: campaign/numbers/DATA_20261227.md): six for sale, asks $214,900 ... $375,000 -> top minus bottom $160,100.
+ "num_dol_a36gap": dict(kind="WHAT SHOULD IT COST?", q1="BUYING A 1981", q2="A36 BONANZA?", hook="hook.jpg", find="find.jpg",
+                        photo_note="PHOTO: REPRESENTATIVE A36 BONANZA", dollar=True,
+                        subject="1981 A36 BONANZAS FOR SALE", sub="ASKING PRICES · US · DEC 27, 2026",
+                        n=6, label="SAME MODEL · SAME YEAR", n_at=0,
+                        range=[214900, 249900, 280000, 339900, 360000, 375000], axis=(200000, 400000, 50000),
+                        money=160100, money_at=3, m1="APART", m2="LOWEST vs HIGHEST ASK",
+                        stamp="SEE WHAT'S BEHIND YOURS", ask_at=10),
  "num_dol_v35gap": dict(kind="WHAT SHOULD IT COST?", q1="BUYING A 1966", q2="V35 BONANZA?", hook="hook.jpg", find="find.jpg",
                         photo_note="PHOTO: REPRESENTATIVE V-TAIL BONANZA", dollar=True,
                         subject="1966 V35 BONANZAS FOR SALE", sub="ASKING PRICES · US · DEC 20, 2026",

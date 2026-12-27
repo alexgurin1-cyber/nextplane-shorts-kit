@@ -68,6 +68,10 @@ Read memory `feedback-plain-language-videos`, `feedback-no-source-sites`, `feedb
   family, 71 of 181, $15,000 (median 10% of first ask), 14.4 s at SPEED 1.1, word anchors as c182cut. Ad text drops matter on
   172s: 12 of 193 ads read SOLD / UNDER CONTRACT / AUCTION at the start of the text (keep "sold as is", "sold with fresh annual").
   `substring(... from '...(sold|...)...')` returns only the capture group: use `(?:...)` to read the context.
+  Sixth range edition `num_dol_a36gap` (2026-12-27 run for Sun 2027-01-03; Sat 01-02 skipped): 1981 A36 Bonanza (A36TC excluded),
+  six for sale, $160,100 apart, 14.4 s; b2 "Six for sale, over one hundred sixty thousand dollars apart." (money_at=3, ask_at=10).
+  Reject a year whose end point is a heavy conversion with conflicting ads (1976 182P: Kenai/IO-550 top, "Pending Sale" ad). When a
+  tail has two live ads, use the ad with the recorded cut history (current ask) and note the stale one. Spare: 1975 182P (6, $99,000).
   `lib/photos.py fetch` hangs (an Openverse 429 "throttled" makes it back off for minutes), call `photos.flickr_page("<query>")` directly, or take the Flickr page → `live.staticflickr.com/..._b.jpg` URL with a browser User-Agent.
   Keep `grid_note` and `subject` short (about 45 / 38 characters) or they run past the panel edge; drop parts planes and
   odd currency-converted first asks (count the cut from the next recorded price).
