@@ -1,0 +1,12 @@
+# Ep16 (N37PB, Cessna T210L) — report issues found during the cross-check (live report 2026-12-28)
+
+1. **Engine model and overhaul time disagree across cards.** Specifications: "Continental IO-520-L · 300hp · TBO 1,700 hr" (a non-turbo engine; the card says it is generic for the 210). Airworthiness card: "IO-520-L … registry: TSIO-520 SER". Cost per mile: "Continental TSIO-520-R (310hp) … TBO 1,700 hr" and "2,628 hr since factory remanufacture (SFRM) · **100 hr to TBO**" — the engine is about 928 h past the stated time, not 100 h before it. The episode does not show the specifications card or the cost-per-mile header; it shows only the grade line ("against a 1,700 hr TBO") and the "overhaul due now" warning, and says "past its recommended overhaul time".
+2. **Summary grade says "Engine near TBO"** while the engine is well past it. Relabelled on screen to "Against: Engine time, critical maintenance item."
+3. **A closer competitor is missing from the for-sale group.** N29113 (1973 Turbo 210L, s/n 21059806, dealer, $189,900, 1,054 h SMOH, active since 2026-10-03) is not among "for sale now · 1" / "1 other aircraft"; only N59258 is shown. A second copy of the N29113 row is marked status 'invalid', which may be why. It asks less than N37PB with a much younger engine, so including it would likely lower the value or strengthen the offer case. The episode avoids saying "the only other one for sale".
+4. **Line-by-line does not add up exactly:** $240,600 − 51,800 − 11,400 − 8,600 + 2,300 + 200 + 500 − 100 = **$171,700** vs the stated $172,300 ($600 gap). Not shown as a sum on air.
+5. **TKS anti-ice is not valued.** The ad lists a CAV TKS "weeping wing" ice-protection system; the line-by-line has no row for it. Stated on air as a counterweight to the offer ("expect the seller to raise it").
+6. **Year:** report title and line-by-line say 1972 (registry year_mfr; airworthiness 1972-12-27); the ad says 1973. Explained on air.
+7. **Seller card: "private listings avg ~45 days"** looks implausibly low against the 99-day typical sale for this group. Not used on air.
+8. **Time on market shown as 144 days and 145 days** in different sections (same listing). On air: 144.
+9. **Flight airtime inconsistent:** 59.7 h total airtime vs "~61.6 h" in the 24-month period table. On air: 88 flights, about 30 hours a year.
+10. **Airworthiness timeline lists 42 items "already due"** (generic program items mixed with ADs). Not shown; the episode cites only the 15 applicable ADs from the summary.

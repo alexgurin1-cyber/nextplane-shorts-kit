@@ -1,0 +1,9 @@
+# Ep16 status — 2026-12-28
+
+- Hero: N37PB, Cessna T210L Turbo Centurion (ad 1973; FAA record built Dec 1972), s/n 21059737, private seller (Washington), registered to a corporation since 1998-07-24. Ask $199,000 (first seen $210,000 on 2026-08-05; cuts Dec 9, Dec 21; −$11,000, −5.2%; 144 days). 6,571 h airframe; engine 2,628 h since factory remanufacture. GTN 750Xi / G5 / S-TEC 55X; TKS anti-ice. 88 tracked flights in 24 months (~30 h/yr). Accident record: none (tail and serial).
+- Report (captured live 2026-12-28, standing capture access, exit 0, 53 sections): value / most a buyer should pay $172,300; low opening offer $165,000; everything right $190,500; needs work $154,000; ask 15.5% above; 7 comparables (T210L 1969–1975). Engine line −$51,800. Competitor N59258 $225,000 → $176,100 as this aircraft. Typical sale 99 days (5 sales); 2 in 3 cut first, 16.2% average. 15 ADs. Operating cost $32,248/yr, $269/h.
+- Opening doubt: price ("Is that the right price?"). On-air opening: near $165,000 — the report's low opening offer; counterweight: TKS anti-ice not priced by the report.
+- Master: 8:11 (490.7 s), 1920×1080@30, 1,290 VO words, Lyria 3-segment bed. −14.3 LUFS, true peak −2.0 dBTP. Report/site frames ≈ 70% of running time.
+- YouTube FqUk9Ol0c2w: private, publishAt 2026-12-30T16:00:00Z, playlist "How to Buy a…", custom thumbnail, chapters.
+- Masked: owner corporation name, seller's name (listing history relabelled "Listed privately"), city lines (Seattle / Auburn), source labels and fine print (NTSB → "accident record", federal accident database, FAA document index, deregistration file, registry fine print, records-searched footer); "SERVICE REPORTS" → "MODEL-WIDE SERVICE PROBLEMS"; summary For/Against relabelled; registrations on representative photos blurred.
+- Not shown: specifications card and cost-per-mile header (engine model/TBO inconsistent — REPORT_ISSUES 1), line-by-line total, market velocity (all Cessna 210), AD timeline.
