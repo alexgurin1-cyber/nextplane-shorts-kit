@@ -270,6 +270,9 @@ CAPS = {
  "demo_sr22n509": [(1, "You found this SR22 at $325,000.", 0, 10), (1, "Was it always that price?", 11, 15),
                    (2, "The report: it was listed", 0, 4), (2, "at $489,000", 5, 9), (2, "in August.", 10, 11),
                    (2, "Five cuts since.", 12, 14)],
+ "demo_sr22n956": [(1, "You found this SR22.", 0, 5), (1, "How long has it been for sale?", 6, 12),
+                   (2, "The report: over six months,", 0, 4), (2, "two price cuts,", 5, 7),
+                   (2, "and it still asks", 8, 11), (2, "about $19,000 over its value.", 12, 17)],
  "demo_sr20n47": [(1, "You found this SR20.", 0, 5), (1, "When did it last fly?", 6, 10),
                   (2, "The report: two tracked", 0, 3), (2, "flights in the last year,", 4, 8), (2, "none in 8 months.", 9, 12),
                   (2, "It asks $53,000", 13, 16), (2, "over its value.", 17, 19)],
@@ -2076,6 +2079,14 @@ DEMO = {
     # 2026-12-26 run (post day Fri 2027-01-01): 2010 SR20 G3 N47TP, USAGE doubt (idle airplane). sec_18 "Flight Hours by Period"
     # rows (label + value crops pasted on one panel) and the sec_00 USE TYPE tile cut to its headline ("2.5 flights a month" is the
     # 24-month average and would read as a contradiction); value on screen as the stamp.
+ # 2026-12-28 daily run: REPORT DEMO (post day Mon 2027-01-04), 2002 Cirrus SR22 (G1) N956C (serial 0387, dealer, ad 255105737,
+    # $254,900). Listed since Apr 16 2026 at $284,900; cuts Oct 3 -> $269,900, Dec 3 -> $254,900 (-$30,000). Report: value $236,200,
+    # ask $18,700 above. Doubt: TIME ON MARKET. campaign/demo/DATA_20261228_N956C.md
+ "demo_sr22n956": dict(hook="hook.jpg", back="back.jpg", label="2002 CIRRUS SR22 \u00b7 FOR SALE NOW", price="$254,900",
+     ask="HOW LONG HAS IT BEEN FOR SALE?", ask_at=6, tail="N956C",
+     panels=[("tom.png", 2, None), ("first.png", 5, None), ("ask.png", 12, "PRICE")],
+     calls=[(0, (12, 62, 476, 118), 3, None), (1, (12, 130, 570, 172), 7, None), (2, (14, 206, 300, 254), 15, None)],
+     chip1=("2 CUTS \u00b7 $30,000 OFF", 7), stamp=("$18,700 ABOVE VALUE", 16)),
  "demo_sr20n47": dict(hook="hook.jpg", back="back.jpg", label="2010 CIRRUS SR20 \u00b7 FOR SALE NOW", price="$319,000",
      ask="WHEN DID IT LAST FLY?", ask_at=6, tail="N47TP",
      panels=[("periods.png", 2, "FLIGHT TRACKING"), ("use.png", 9, None)],

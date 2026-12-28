@@ -272,6 +272,9 @@ for sale right now (status active, last_seen_at within 4 days, US N-number, aski
   panels = sec_18 "Flight Hours by Period" rows (paste the label column x 52-262 and value column x 1372-1542 onto one panel, y
   758-870 for 3/6/12 months) + the USE TYPE tile cut to its headline (its "2.5 flights a month" line is a 24-month average and
   reads as a contradiction). Value as the stamp. 13.7 s. Screen candidates for this angle by looking at sec_00 USE TYPE after capture.
+- TIME ON MARKET repeat on an older SR22 (demo_sr22n956, 2002 SR22 G1 N956C, 2026-12-28 run for Mon 2027-01-04; Sat 01-02 skipped): same
+  three panels and coordinates as demo_sr22tn648; 14.5 s. Ask-tile callout at x0 14 (28 touched the "$"). If `np_buffer.py post` raises
+  "operation was aborted due to timeout", the post may still exist: list the queue (`scheduled()` / dueAt) before retrying.
 - Log format = REPORT DEMO, subformat = PRICE | TIME ON MARKET | SELLER | ACCIDENT RECORD | USAGE | ENGINE.
 
 ## 2. Script (≈30–36 words, three beats)
