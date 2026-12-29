@@ -61,6 +61,10 @@ NF = int(TOTAL * FPS)
 
 # ---------------- captions ----------------
 CAPS = {
+ "sow_lance": [(1, "Do you know the selling strategy", 0, 5), (1, "of the owner behind this airplane?", 6, 11),
+          (2, "A private owner,", 0, 2), (2, "no other airplane", 3, 5), (2, "for sale this year.", 6, 9),
+          (2, "Three cuts in August,", 10, 13), (2, "$45,000 off.", 14, 16),
+          (3, "Before you call,", 0, 2), (3, "find out their strategy", 3, 6)],
  "sow_c172a": [(1, "Do you know the selling strategy", 0, 5), (1, "of the owner behind this airplane?", 6, 11),
           (2, "A private owner,", 0, 2), (2, "no other airplane", 3, 5), (2, "for sale this year.", 6, 9),
           (2, "Six cuts since September,", 10, 13), (2, "$25,000 off.", 14, 16),
@@ -2536,6 +2540,14 @@ SOW = {
  # seller_type private, seller name on 1 tail; first seen Jul 21 2026 at $130,000; cuts Sep 1 $129,000, Sep 9 $125,000,
  # Sep 21 $120,000, Sep 29 $115,000, Nov 9 $110,000, Dec 13 $105,000 (aircraft_price_history); last seen Dec 13.
  # x axis Jul 21 -> Dec 18 (150 days) so the last price label clears the panel edge; intermediate steps unlabelled.
+ # N305VP 1977 Piper PA-32R-300 Lance s/n 32R-7780321 (FAA serial match), registrant type 1 (individual) with 1 aircraft;
+ # ad tap_2458443 seller_type private, seller name on 1 ad / 1 tail, only ad for the serial; first seen Jul 21 2026 at $210,000;
+ # cuts Aug 1 $195,000, Aug 17 $175,000, Aug 25 $165,000 (aircraft_price_history); no change since, last seen Dec 29.
+ # x axis Jul 21 -> Jan 5 (168 days, the post day).
+ "sow_lance": dict(hook="hook.jpg", back="back.jpg", hook_chip="PRIVATE SELLER \u00b7 NAME WITHHELD", hook_at=8,
+     chips=[[("FOR SALE BY OWNER", 0), ("A PRIVATE OWNER", 1)], [("NO OTHER AIRPLANE FOR SALE IN 2026", 3)]],
+     pts=[(0.0, 210000, "JUL 21"), (11 / 168, 195000, False), (27 / 168, 175000, False), (35 / 168, 165000, "AUG 25")],
+     ymin=152000, ymax=220000, off=(45000, 14), stamp=("3 CUTS IN AUGUST", 11)),
  "sow_c172a": dict(hook="hook.jpg", back="back.jpg", hook_chip="PRIVATE SELLER \u00b7 NAME WITHHELD", hook_at=8,
      chips=[[("FOR SALE BY OWNER", 0), ("A PRIVATE OWNER", 1)], [("NO OTHER AIRPLANE FOR SALE IN 2026", 3)]],
      pts=[(0.0, 130000, "JUL 21"), (42 / 150, 129000, False), (50 / 150, 125000, False), (62 / 150, 120000, False),

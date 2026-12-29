@@ -138,6 +138,11 @@ airplane as the example. Alternate (check the last `subformat=` in `social_short
   the clip ("Two in three of its ads show no price. They sell in five weeks. This Skylane: no price since May."; 14.2 s at SPEED
   1.1). UK photos carry the registration under the wing too: blur it. HOLDS FIRM dealer b6501071… is the pilot dealer (N735AB,
   posted 2026-11-15): usable from 2027-01-10.
+- Third OWNER clip `sow_lance` (2026-12-29 run, post day Tue 2027-01-05; Sat 01-02 skipped): 1977 Piper Lance, private individual,
+  3 cuts in August, $210,000 -> $165,000, flat since; 14.1 s at SPEED 1.1, same word anchors as sow_v35b. A cut-then-hold history
+  works: the flat tail to the post day shows the hold. Reject tails whose second ad has a different seller_type (N907WK: one ad
+  private, one dealer). Lance photos: search Flickr "PA-32R-300", not "Piper Lance". Spares: N3615L 172G, N6784N M20C, N8420R
+  Cherokee 140, N34602 177B. Data pack `campaign/seller/DATA_20261229_sow_lance.md`.
 - Caption: the same question, the seller's numbers in one or two sentences, one sentence of buyer meaning inside the data, "plug the
   N-number into nextplane.us before you call", credits, <= 5 hashtags.
 
