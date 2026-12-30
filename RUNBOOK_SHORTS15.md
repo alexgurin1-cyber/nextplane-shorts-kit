@@ -166,6 +166,12 @@ twins/turboprops/jets. Needs >= 20 sold airplanes; show the count ("of 66 sold")
   next subject). "More than one in three" pushed the clip to 15.4 s; "Over one in three" with SPEED 1.1 gave 14.4 s. TTS beat
   lengths vary ±0.4 s between takes: regenerate b2/b3 (delete `vo/<slug>_b2*`) before shortening the script.
 
+- Third edition `liqc182` (2026-12-30 run, post day Wed 2027-01-06; Sat 01-02 skipped): Cessna 182 Skylane, fixed gear only (model
+  family `~ '182'` and `!~ 'R182|RG'` — the Skylane RG is a different airplane), 407 sold airplanes, 58 days, 125 of 407 cut (31%).
+  b2 "About two months. Three in ten sellers cut the price before it sold." at SPEED 1.1 -> 14.1 s first take; word anchors as
+  liqm20j shifted for the 4-word model name ("Cessna one eighty-two sell," = words 4–7), verdict_at=11. Photos: Flickr "Cessna 182
+  Skylane" (Ian Gratton, UK) — blur the underwing registration and neighbouring aircraft too. Data pack `DATA_20261230.md`.
+
 - Non-liquidity Wednesday after a LIQUIDITY one (2026-12-09 run, post day Wed 2026-12-16; Sat 12-12 skipped as the Director
   slot, 13–15 full): `num_dmg_c172` — DAMAGE HISTORY, question-first ("Will the ad mention an accident? Not always."), 17 of 254
   Cessna 172s with a serial-matched federal record, 9 ads silent; 14.7 s at SPEED 1.1 (regenerate only b3 when the total is a

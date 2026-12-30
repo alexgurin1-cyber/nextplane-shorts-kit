@@ -161,6 +161,10 @@ CAPS = {
  "liqwarrior": [(1, "Is a Piper Warrior liquid?", 0, 4),
                 (2, "About six weeks to sell.", 0, 4), (2, "Most sellers", 5, 6), (2, "never cut the price.", 7, 10),
                 (2, "And it holds its value.", 11, 15), (3, "Check yours.", 0, 1)],
+ "liqc182": [(1, "How fast does a", 0, 3), (1, "Cessna 182 sell,", 4, 7),
+             (1, "and how many sellers", 8, 11), (1, "cut the price?", 12, 14),
+             (2, "About two months.", 0, 2), (2, "Three in ten sellers", 3, 6), (2, "cut the price", 7, 9),
+             (2, "before it sold.", 10, 12), (3, "Check yours.", 0, 1)],
  "liqa36": [(1, "How fast does an", 0, 3), (1, "A36 Bonanza sell,", 4, 7),
             (1, "and how many sellers", 8, 11), (1, "cut the price?", 12, 14),
             (2, "About two months.", 0, 2), (2, "Over one in three", 3, 6), (2, "sellers cut the price", 7, 10),
@@ -1523,6 +1527,14 @@ LIQ = {
  # Apr-Nov 2026), typical 45 days, 16 of 61 cut. Question-form hook (chip/q1/q2) and a closing stamp instead of a verdict.
  # 2026-12-16 (BUYER EDUCATION, NUMBER — LIQUIDITY, post day 2026-12-23): Beechcraft A36 Bonanza (A36 + A36TC), 128 sold airplanes
  # (one per N-number, Apr-Dec 2026), typical 59.6 days (shown 60), 46 of 128 cut (35.9%, shown 36%). Data pack DATA_20261216.md
+ # 2026-12-30 (BUYER EDUCATION, NUMBER — LIQUIDITY, post day 2027-01-06): Cessna 182 Skylane, fixed gear (182 through 182T and
+ # T182/T182T; 182RG/R182/TR182 excluded), 407 sold airplanes (one per N-number, Apr-Dec 2026), typical 58.0 days, 125 of 407 cut
+ # (30.7%, shown 31%). Data pack DATA_20261230.md
+ "liqc182": dict(model="CESSNA 182 SKYLANE", q1="CESSNA 182", q2="HOW FAST?", q2size=190, chip="HOW FAST DOES IT SELL?",
+                 hook="hook.jpg", find="find.jpg", sold=407,
+                 nums=[("58 DAYS", "TYPICAL TIME TO SELL", 1, "ABOUT TWO MONTHS"),
+                       ("31%", "SELLERS WHO CUT THE PRICE", 4, "125 OF 407 SOLD AIRPLANES")],
+                 verdict="CHECK YOURS", vlabel="", verdict_at=11, basis="SOLD APR–DEC 2026 · ONE ROW PER AIRPLANE"),
  "liqa36": dict(model="BEECHCRAFT A36 BONANZA", q1="A36 BONANZA", q2="HOW FAST?", q2size=190, chip="HOW FAST DOES IT SELL?",
                 hook="hook.jpg", find="find.jpg", sold=128,
                 nums=[("60 DAYS", "TYPICAL TIME TO SELL", 1, "ABOUT TWO MONTHS"),
