@@ -273,6 +273,11 @@ S={
  # 2026-12-17 daily run: REPORT DEMO (post day Thu 2026-12-24), 1990 Piper Malibu Mirage N345RP (serial 4622096, dealer,
  # $474,900). Two federal accident records, ATL99LA052 (1999-03-14) and NYC08CA169 (2008-04-22), serial match, not in the ad.
  # Report: ask $41,700 above value ($433,200). Doubt: ACCIDENT RECORD. campaign/demo/DATA_20261217_N345RP.md
+ # 2022 Piper Pilot 100i (PA-28-181, Archer airframe) N686JA, serial 28020086, dealer ad 263224059 ($295,000, listed 2026-12-11,
+ # text "For sale - $295,000 as is or $345,000 with a new engine. Fresh Annual!"). Two federal accident records by serial,
+ # ERA24LA149 (2024-03-20) and ERA25LA293 (2025-08-07), not in the ad. Doubt: ACCIDENT RECORD. campaign/demo/DATA_20261231_N686JA.md
+ "demo_pa28n686":["You found this Piper Archer. Has it ever been in an accident?",
+                  "The report: yes, two federal accident records since twenty twenty-four. The ad doesn't say.", CTA],
  "demo_pa46n345":["You found this Malibu Mirage. Has it ever been in an accident?",
                   "The report: yes, two federal accident records. Priced about forty-two thousand over value.", CTA],
  "demo_a36n256":["You found this Bonanza. Has it ever been in an accident?",
@@ -395,7 +400,7 @@ S["sow_lance"]=["Do you know the selling strategy of the owner behind this airpl
 # usage: gen_vo.py [slug]  -> only that slug (no need to delete the pilot entries)
 if len(sys.argv) > 1: S = {sys.argv[1]: S[sys.argv[1]]}
 # optional per-slug delivery speed (ElevenLabs voice_settings.speed, 0.7-1.2) when a clip runs over 15.0 s at the default pace
-SPEED={"liqc182":1.1, "sow_lance":1.1, "demo_sr22n956":1.1, "num_dol_a36gap":1.1, "demo_sr20n47":1.1, "num_dol_c172cut":1.1, "demo_g36n170":1.1, "num_trn_da40":1.1, "sdl_c182t":1.1, "demo_sr22n604":1.1, "num_dol_v35gap":1.1, "demo_sr22tn648":1.1, "demo_pa46n345":1.1, "liqa36":1.1, "sow_c172a":1.1, "demo_sr22n710":1.1, "num_dol_sr22gap":1.1, "demo_t182n147":1.1, "num_dol_sr22tcut":1.1, "num_dmg_c172":1.1, "sdl_arrow":1.1, "demo_sr20n362":1.1, "num_dol_c172mgap":1.1, "demo_sr22n509":1.1, "demo_a36n256":1.1, "liqm20j":1.1, "demo_sr22n188":1.1, "demo_pa46n6093":1.1, "sow_v35b":1.1, "demo_sr20n643":1.1, "demo_sr22tn378":1.1, "demo_sr22n25":1.1, "sdl_f33a":1.1, "num_dol_g36gap":1.1, "num_dol_pa46cut":1.1, "num_dol_c182qgap":1.1, "num_dol_a36cut":1.1}
+SPEED={"demo_pa28n686":1.1, "liqc182":1.1, "sow_lance":1.1, "demo_sr22n956":1.1, "num_dol_a36gap":1.1, "demo_sr20n47":1.1, "num_dol_c172cut":1.1, "demo_g36n170":1.1, "num_trn_da40":1.1, "sdl_c182t":1.1, "demo_sr22n604":1.1, "num_dol_v35gap":1.1, "demo_sr22tn648":1.1, "demo_pa46n345":1.1, "liqa36":1.1, "sow_c172a":1.1, "demo_sr22n710":1.1, "num_dol_sr22gap":1.1, "demo_t182n147":1.1, "num_dol_sr22tcut":1.1, "num_dmg_c172":1.1, "sdl_arrow":1.1, "demo_sr20n362":1.1, "num_dol_c172mgap":1.1, "demo_sr22n509":1.1, "demo_a36n256":1.1, "liqm20j":1.1, "demo_sr22n188":1.1, "demo_pa46n6093":1.1, "sow_v35b":1.1, "demo_sr20n643":1.1, "demo_sr22tn378":1.1, "demo_sr22n25":1.1, "sdl_f33a":1.1, "num_dol_g36gap":1.1, "num_dol_pa46cut":1.1, "num_dol_c182qgap":1.1, "num_dol_a36cut":1.1}
 def gen(bid,text):
     if os.path.exists(f"{OUT}/{bid}.json"): return
     vs={"stability":0.62,"similarity_boost":0.85,"style":0.25,"use_speaker_boost":True}

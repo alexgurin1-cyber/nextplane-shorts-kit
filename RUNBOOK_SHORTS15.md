@@ -286,6 +286,11 @@ for sale right now (status active, last_seen_at within 4 days, US N-number, aski
 - TIME ON MARKET repeat on an older SR22 (demo_sr22n956, 2002 SR22 G1 N956C, 2026-12-28 run for Mon 2027-01-04; Sat 01-02 skipped): same
   three panels and coordinates as demo_sr22tn648; 14.5 s. Ask-tile callout at x0 14 (28 touched the "$"). If `np_buffer.py post` raises
   "operation was aborted due to timeout", the post may still exist: list the queue (`scheduled()` / dueAt) before retrying.
+- ACCIDENT RECORD with "NOT IN THE AD" (demo_pa28n686, 2022 Piper Pilot 100i N686JA, 2026-12-31 run for Thu 2027-01-07; Sat 01-02
+  skipped): same two panels as demo_pa46n345 (relabelled damage tile + accident section, now sec_60); the ask was below value, so the
+  stamp is "NOT IN THE AD" instead of a value gap. b2 "...two federal accident records since twenty twenty-four. The ad doesn't say."
+  -> 13.3 s (both years spoken: 15.4 s; no year: 12.3 s, too short for two panels). Reject dots of earlier number clips (N118V was in
+  num_dol_v35gap). Spares: N130GH Cherokee Six, N829PA T206H, N79EM SR22 G6.
 - Log format = REPORT DEMO, subformat = PRICE | TIME ON MARKET | SELLER | ACCIDENT RECORD | USAGE | ENGINE.
 
 ## 2. Script (≈30–36 words, three beats)
