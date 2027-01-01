@@ -156,6 +156,13 @@ S={
                      "Ninety-three got a price cut in October. Eighty-three in November. Is yours one of them?", CTA],
  "cuts_c172_2611":["So you want to buy a Cessna one seventy-two or one eighty-two?",
                    "One hundred fifteen got a price cut in October. One hundred three in November. Is yours one of them?", CTA],
+ # 2027-01-01 first-of-the-month set, December 2026 (campaign/price_cuts/DATA_202612.md); net cuts, single-engine pistons only
+ "cuts_single_2612":["So you want to buy a single-engine airplane?",
+                     "Five hundred fifty-nine got a price cut in November. Five hundred seventy-nine in December. Is yours one of them?", CTA],
+ "cuts_cirrus_2612":["So you want to buy a Cirrus?",
+                     "Eighty-one got a price cut in November. One hundred twenty-one in December. Is yours one of them?", CTA],
+ "cuts_piper_2612":["So you want to buy a Piper single?",
+                    "Ninety-four got a price cut in November. One hundred twenty-two in December. Is yours one of them?", CTA],
  # 2026-11-03 NUMBER clip pilot (Alex: alternate single-airplane clips with market numbers). DAMAGE HISTORY, US piston singles
  # for sale with an N-number: 479 of 3,001 (16.0% -> "one in six") = 366 ads that disclose damage + 113 with a serial-matched
  # federal substantial-damage record whose ad damage field is false. campaign/numbers/DATA_20261103.md

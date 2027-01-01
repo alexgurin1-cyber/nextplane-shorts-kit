@@ -218,6 +218,17 @@ CAPS = {
  "cuts_c172_2611": [(1, "So you want to buy", 0, 4), (1, "a Cessna 172 or 182?", 5, 11),
                     (2, "115 got a price cut in October.", 0, 8), (2, "103 in November.", 9, 13),
                     (2, "Is yours one of them?", 14, 18)],
+ # 2027-01-01 first-of-the-month set for December 2026 (campaign/price_cuts/DATA_202612.md): NET cuts (month-end price >= 1%
+ # below month-start price per ad), because mid-December the history flips between two prices on the same ad
+ "cuts_single_2612": [(1, "So you want to buy", 0, 4), (1, "a single-engine airplane?", 5, 7),
+                      (2, "559 got a price cut in November.", 0, 8), (2, "579 in December.", 9, 13),
+                      (2, "Is yours one of them?", 14, 18)],
+ "cuts_cirrus_2612": [(1, "So you want to buy a Cirrus?", 0, 6),
+                      (2, "81 got a price cut in November.", 0, 6), (2, "121 in December.", 7, 11),
+                      (2, "Is yours one of them?", 12, 16)],
+ "cuts_piper_2612": [(1, "So you want to buy a Piper single?", 0, 7),
+                     (2, "94 got a price cut in November.", 0, 6), (2, "122 in December.", 7, 11),
+                     (2, "Is yours one of them?", 12, 16)],
  # NUMBER clips (scene_num): beat 2 always ends "Is yours one of them?"
  "num_dmg_single": [(1, "Shopping for a single-engine airplane?", 0, 4),
                     (2, "One in six for sale", 0, 4), (2, "has a damage history.", 5, 8),
@@ -1662,6 +1673,13 @@ CUTS = {
                           months=[("SEP", 67, None), ("OCT", 93, 6), ("NOV", 83, 9)], share="1 IN 6 FOR SALE GOT A CUT", share_at=10, tag_at=13),
  "cuts_c172_2611": dict(title="CESSNA 172 / 182", q2="A 172 / 182?", hook="hook_c172.jpg", find="find_c172.jpg", chip="NOVEMBER PRICE CUTS",
                         months=[("SEP", 117, None), ("OCT", 115, 8), ("NOV", 103, 13)], share="1 IN 6 FOR SALE GOT A CUT", share_at=14, tag_at=17),
+ # 2027-01-01 edition (December 2026; DATA_202612.md, net cuts). Share = for sale now with a December net cut / for sale now.
+ "cuts_single_2612": dict(title="SINGLE-ENGINE PISTON", q2="A SINGLE?", hook="hook_single.jpg", find="find_single.jpg", chip="DECEMBER PRICE CUTS",
+                          months=[("OCT", 627, None), ("NOV", 559, 8), ("DEC", 579, 13)], share="1 IN 6 FOR SALE GOT A CUT", share_at=14, tag_at=17),
+ "cuts_cirrus_2612": dict(title="CIRRUS SR20 / SR22 / SR22T", q2="A CIRRUS?", hook="hook_cirrus.jpg", find="find_cirrus.jpg", chip="DECEMBER PRICE CUTS",
+                          months=[("OCT", 94, None), ("NOV", 81, 6), ("DEC", 121, 11)], share="1 IN 4 FOR SALE GOT A CUT", share_at=12, tag_at=15),
+ "cuts_piper_2612": dict(title="PIPER PA-28 / PA-32 / PA-46", q2="A PIPER?", hook="hook_piper.jpg", find="find_piper.jpg", chip="DECEMBER PRICE CUTS",
+                         months=[("OCT", 99, None), ("NOV", 94, 6), ("DEC", 122, 11)], share="1 IN 5 FOR SALE GOT A CUT", share_at=12, tag_at=15),
 }
 
 def scene_cuts(im, tt):

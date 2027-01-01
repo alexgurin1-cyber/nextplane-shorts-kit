@@ -335,6 +335,14 @@ Original 2026-10-30 set (superseded): `cuts_single`, `cuts_twin`,
 - **Slot (2026-12-01):** post at the 9:00 AM Pacific slot (`np_buffer.py slot`, 17:00Z in winter), not a fixed 16:00Z, on the
   next three consecutive days whose slot is free on both channels (`np_buffer.py freeday <day>` for each); skip a Saturday
   (DIRECTOR ON CAMERA slot).
+- **Edition 2 (Dec 2026, run 2027-01-01): count NET cuts with `campaign/price_cuts/price_cuts_net.sql`.** From mid-December
+  many ads' price history flips between two prices (same listing, down and up within days), so the raw row count over-counts
+  (Dec raw 689 / Cirrus 174 vs net 579 / 121). Net cut = last price in the month >= 1% below the price at the month start. Also
+  run the rise check both ways (drop ads with any raise in the month; drop the largest dealers) before claiming a rise. Clip 3
+  was swapped to Piper singles (net 122 vs Cessna 172/182 92): slug `cuts_piper_2612`, title "PIPER PA-28 / PA-32 / PA-46",
+  VO "So you want to buy a Piper single?". Piper photos: many Flickr "PA-46 Malibu" shots are JetPROP turbine conversions
+  (four-blade prop, "JetPROP" on the cowl) — reject them; PA-28 Archers are safe. Queue was full Jan 3-7, so the set went to
+  Fri 01-08, Sun 01-10, Mon 01-11 (Sat 01-09 skipped). Data pack `DATA_202612.md`.
 - The daily rotation resumes on the 2nd. No backfill (stopped 2026-11-15).
 - Idempotency: before producing, check `select key from social_campaign_posts where campaign='price_cuts_monthly' and key like 'cuts_%_<yyyymm>_%'`
   (yyyymm = the month just ended). If the six rows already exist (e.g. the Oct 2026 edition, produced manually on 2026-10-30 and
