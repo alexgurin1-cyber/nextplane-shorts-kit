@@ -311,6 +311,10 @@ for sale right now (status active, last_seen_at within 4 days, US N-number, aski
 - Both channels on the POST DAY from §1: `due=$(python3 $KIT/lib/np_buffer.py slot <POST_DAY>)`, then
   `python3 $KIT/lib/np_buffer.py post tt "$url" $due caption.txt` and the same with `ig` (never different days per channel).
   Confirm the link block with `np_buffer.py queue <tt_id> <ig_id>`.
+  **Media upload (2027-01-01):** `np_buffer.py post` now uploads the clip to Buffer and attaches it by asset id, because Buffer
+  stops accepting media by URL on 2027-04-14. If stderr shows `NOTE: sent by URL`, the post still went out, but the key lacks the
+  `assets:write` / `assets:read` scopes or the upload failed: repeat that NOTE in the day's summary email. Test a key without
+  posting: `np_buffer.py uploadtest <public file URL>`.
 - Insert a row into `social_shorts15` (run_date, slug, format, tails, hook, video_url, tt_post_id, ig_post_id, due_at, notes) — see §6 for format and notes.
 
 ## 4b. First-of-the-month PRICE CUTS set (Alex, 2026-10-30 — standing)
