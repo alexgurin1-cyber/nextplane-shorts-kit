@@ -343,6 +343,9 @@ CAPS = {
  "num_dol_a36cut": [(1, "Shopping for a Bonanza A36?", 0, 5), (1, "How much do sellers cut?", 6, 10),
                     (2, "About half have cut the price.", 0, 5), (2, "The typical cut: $25,000.", 6, 11),
                     (2, "See every cut on yours.", 12, 16)],
+ "num_dol_m20cut": [(1, "Shopping for a Mooney?", 0, 3), (1, "How much do sellers cut?", 4, 8),
+                    (2, "Almost 4 in 10 have cut the price.", 0, 7), (2, "The typical cut: $13,750.", 8, 14),
+                    (2, "See every cut on yours.", 15, 19)],
  "num_dol_c172cut": [(1, "Shopping for a Cessna 172?", 0, 5), (1, "How much do sellers cut?", 6, 10),
                      (2, "Almost 4 in 10 have cut the price.", 0, 7), (2, "The typical cut: $15,000.", 8, 13),
                      (2, "See every cut on yours.", 14, 18)],
@@ -1885,6 +1888,15 @@ NUM = {
                         n=38, of=77, label="HAVE CUT THE PRICE SINCE FIRST LISTED", plain="ABOUT HALF", n_at=0,
                         money=25000, money_at=9, m1="TYPICAL CUT", m2="(MEDIAN OF THE 38)",
                         grid_note="EACH DOT = 1% OF THE A36s FOR SALE · LIT = CUT", stamp="SEE EVERY CUT ON YOURS", ask_at=12),
+ # 2027-01-02 ONE DOLLAR FIGURE (post day Sat 2027-01-02, Director slot empty and today): Mooney M20 family (US, N-number,
+ # seen in the last 7 days; 2 AUCTION ads dropped): 70 of 181 ask less than their first recorded ask; median cut $13,750
+ # (median 7.8% of the first ask). campaign/numbers/DATA_20270102.md
+ "num_dol_m20cut": dict(kind="HOW MUCH DO SELLERS CUT?", q1="SHOPPING FOR A", q2="MOONEY?", hook="hook.jpg", find="find.jpg",
+                        photo_note="PHOTO: REPRESENTATIVE MOONEY M20",
+                        subject="MOONEY M20s FOR SALE", sub="ASKING PRICES · US · JAN 2, 2027", dollar=True,
+                        n=70, of=181, label="HAVE CUT THE PRICE SINCE FIRST LISTED", plain="ALMOST 4 IN 10", n_at=0,
+                        money=13750, money_at=11, m1="TYPICAL CUT", m2="(MEDIAN OF THE 70)",
+                        grid_note="EACH DOT = 1% OF THE M20s FOR SALE · LIT = CUT", stamp="SEE EVERY CUT ON YOURS", ask_at=15),
  # 2026-12-25 ONE DOLLAR FIGURE (post day Sat 2026-12-26, Director slot empty and tomorrow): Cessna 172 family (US, N-number,
  # seen in the last 7 days; 12 ads with SOLD / UNDER CONTRACT / AUCTION text dropped): 71 of 181 ask less than their first
  # recorded ask; median cut $15,000 (median 10% of the first ask). campaign/numbers/DATA_20261225.md
@@ -2001,7 +2013,7 @@ def scene_num(im, tt):
         t1 = wt(2, c["money_at"]) - 0.1
         sa = ease((tt - t1) / 0.25) * a
         if sa > 0:
-            val = money(round(counter(c["money"], tt, t1, 0.55) / 100) * 100)
+            _v = counter(c["money"], tt, t1, 0.55); val = money(c["money"]) if _v >= c["money"] else money(round(_v / 100) * 100)  # exact figure once landed (e.g. $13,750)
             my = 1078
             drop_in(im, (104, my + yo), val, BCB(128), CYAN, tt, t1)
             d = ImageDraw.Draw(im, "RGBA")

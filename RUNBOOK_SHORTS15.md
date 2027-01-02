@@ -75,6 +75,11 @@ Read memory `feedback-plain-language-videos`, `feedback-no-source-sites`, `feedb
   `lib/photos.py fetch` hangs (an Openverse 429 "throttled" makes it back off for minutes), call `photos.flickr_page("<query>")` directly, or take the Flickr page → `live.staticflickr.com/..._b.jpg` URL with a browser User-Agent.
   Keep `grid_note` and `subject` short (about 45 / 38 characters) or they run past the panel edge; drop parts planes and
   odd currency-converted first asks (count the cut from the next recorded price).
+  Sixth typical-cut edition `num_dol_m20cut` (2027-01-02 run for Sat 01-02, Director slot empty and TODAY — `freeday` starts from
+  tomorrow, so check today's Saturday by hand with `scheduled()`): Mooney M20 family, 70 of 181, $13,750 median (7.8%), 14.6 s;
+  anchors b1 (0,3)/(4,8), b2 (0,7)/(8,14)/(15,19), money_at=11, ask_at=15. scene_num now shows the exact `money` when the count-up
+  lands (it used to round to the nearest $100). Range spare 1981 M20J is not usable (FAA year mismatches, Missile conversions).
+  **Buffer media upload: the 2026-11-07 key lacks `assets:write` (HTTP 403) — posts go by URL until Alex adds a key with that scope.**
   If the VO runs over 15.0 s, set a per-slug `SPEED` (≤ 1.1) in gen_vo.py rather than cutting the opening question. Opening: the buyer's question about that model,
   then the number; end on why the report matters for that airplane (stamp e.g. "SEE EVERY CUT ON YOURS"), not "Is yours one of them?".
 - **Single-airplane angles (now only as the angle of a Thursday REPORT DEMO):** PRICE HISTORY: prefer an airplane now priced **higher** than before (relisted higher, or raised in the same ad —
